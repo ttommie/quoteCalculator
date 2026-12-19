@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Much to Charge to Pressure Wash a Driveway ({{year}}) | {{site}}</title>
+    <meta name="description" content="Driveway and concrete cleaning prices per square foot, typical driveway sizes, oil stain and sealing add-ons, and a worked example quote." />
+    <!--@head-->
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "How Much to Charge to Pressure Wash a Driveway ({{year}})",
+          "dateModified": "{{updated}}",
+          "author": { "@type": "Organization", "name": "{{site}}" },
+          "publisher": { "@type": "Organization", "name": "{{site}}" },
+          "mainEntityOfPage": "{{url}}/driveway-cleaning-price/"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "{{site}}", "item": "{{url}}/" },
+            { "@type": "ListItem", "position": 2, "name": "Pressure washing prices", "item": "{{url}}/pressure-washing-prices/" },
+            { "@type": "ListItem", "position": 3, "name": "Driveway cleaning prices", "item": "{{url}}/driveway-cleaning-price/" }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <!--@header-->
+
+    <main id="content" class="page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol><li><a href="/">{{site}}</a></li><li><a href="/pressure-washing-prices/">Pricing guide</a></li><li aria-current="page">Driveways</li></ol>
+      </nav>
+
+      <article class="prose">
+        <h1>How much to charge to pressure wash a driveway ({{year}})</h1>
+        <p class="lede">Driveways are the bread and butter of most pressure washing businesses: quick to measure, quick to clean with a surface cleaner, and easy to upsell.</p>
+        <p class="updated">Updated {{updatedLong}}</p>
+
+        <div class="answer">
+          <p class="answer-label">Short answer</p>
+          <p>
+            Charge about <strong>{{rate:driveway}}</strong> (most owners land between {{range:driveway}}). A typical two-car driveway
+            of {{size:driveway}} comes to about <strong>{{price:driveway}}</strong> before add-ons.
+          </p>
+        </div>
+
+        <h2>Concrete and paver prices</h2>
+        <!--@table:Concrete & pavers-->
+
+        <h2>Typical driveway sizes</h2>
+        <ul>
+          <li><strong>One-car driveway:</strong> about 250–400 sq ft</li>
+          <li><strong>Two-car driveway:</strong> about 400–600 sq ft (a 20 × 30 ft driveway is 600)</li>
+          <li><strong>Three-car or long driveway:</strong> 900 sq ft and up</li>
+        </ul>
+        <p>Measure length times width, or trace it on a satellite map. Add the walkway and front steps as separate lines so the customer sees what's included.</p>
+
+        <h2>What raises the price</h2>
+        <ul>
+          <li><strong>Condition.</strong> Moderate algae or dirt adds about {{cond:moderate}}; black mildew, tire marks and years of buildup about {{cond:heavy}}.</li>
+          <li><strong>Oil stains.</strong> Treated separately at about {{addon:oil-stain}} ({{addonrange:oil-stain}}). Tell the customer up front that old oil may fade rather than disappear.</li>
+          <li><strong>Rust.</strong> Rust from fertilizer or sprinklers needs a separate treatment, about {{addon:rust}} per area.</li>
+          <li><strong>Sealing.</strong> About {{addon:seal-concrete}} on top of cleaning ({{addonrange:seal-concrete}}). It's a good upsell right after a cleaning, while the concrete looks its best.</li>
+        </ul>
+
+        <h2>Example quote</h2>
+        <div class="math">
+          <p>Two-car driveway, 600 sq ft × {{rate:driveway}} = {{price:driveway:600}}</p>
+          <p>Moderate algae ({{cond:moderate}}) → {{price:driveway:600:moderate}}</p>
+          <p>1 oil stain → {{addonprice:oil-stain:1}}</p>
+          <p class="math-total">Total: {{jobtotal:driveway:600:moderate:1:oil-stain*1}}</p>
+        </div>
+        <p>
+          A small job, like a single walkway at {{price:sidewalk}}, would be raised to the {{min}} minimum. That's the moment to offer the
+          driveway or patio too.
+        </p>
+
+        <div class="cta">
+          <h2>Price this driveway in the calculator</h2>
+          <p>Opens the calculator with a driveway already added. Adjust the size, condition and add-ons, then send a PDF quote.</p>
+          <a class="btn btn-primary btn-large" href="{{link:driveway}}">Price a driveway now</a>
+        </div>
+
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="/pressure-washing-prices/">Full pressure washing price guide</a></li>
+          <li><a href="/house-washing-price/">House washing prices</a></li>
+          <li><a href="/pressure-washing-quote-template/">What to put on a pressure washing quote</a></li>
+        </ul>
+      </article>
+    </main>
+
+    <!--@footer-->
+  </body>
+</html>

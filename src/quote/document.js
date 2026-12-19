@@ -11,7 +11,7 @@ export const DEFAULT_TERMS =
 
 export const DEFAULT_VALID_DAYS = 30;
 export const FIRST_QUOTE_NUMBER = 1001;
-export const FOOTER_TEXT = 'Made with a free pressure washing quote calculator';
+export const FOOTER_TEXT = 'Made with QuoteTruck, the free pressure washing quote maker';
 
 /**
  * @typedef {Object} Business

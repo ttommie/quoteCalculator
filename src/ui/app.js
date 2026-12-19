@@ -22,17 +22,9 @@ const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 export function mountApp(root, store) {
   const cur = () => store.config.currency;
 
+  // The page heading and "My prices" button live in the page's HTML (so search
+  // engines see the heading); this renders the calculator itself.
   root.innerHTML = `
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <h1>${esc(store.trade.name)} Quote Calculator</h1>
-          <p>Price a job in under a minute.</p>
-        </div>
-        <button type="button" class="btn btn-secondary" data-action="open-settings">My prices</button>
-      </div>
-    </header>
-
     <div class="layout">
       <div class="main">
         <section class="section" aria-labelledby="jobs-h">
@@ -419,5 +411,19 @@ export function mountApp(root, store) {
   });
 
   renderAll();
+
+  return {
+    /** Open "My prices" (for buttons outside the calculator). */
+    openSettings: () => openSettings(store, () => renderAll()),
+    /** Add a job by service id, e.g. from a link like /?job=driveway. */
+    addJob(serviceId) {
+      if (!store.config.services.some((s) => s.id === serviceId)) return false;
+      const job = store.newJob(serviceId);
+      store.updateQuote((q) => q.jobs.push(job));
+      renderJobs();
+      refresh();
+      return true;
+    },
+  };
 }
 

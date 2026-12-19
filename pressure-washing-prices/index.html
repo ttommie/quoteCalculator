@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Much to Charge for Pressure Washing ({{year}} Price Guide) | {{site}}</title>
+    <meta name="description" content="Pressure washing prices per square foot for driveways, house washes, roofs, decks and fences, plus minimums, surcharges and add-ons. Written for owners pricing jobs." />
+    <!--@head-->
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "How Much to Charge for Pressure Washing ({{year}} Price Guide)",
+          "dateModified": "{{updated}}",
+          "author": { "@type": "Organization", "name": "{{site}}" },
+          "publisher": { "@type": "Organization", "name": "{{site}}" },
+          "mainEntityOfPage": "{{url}}/pressure-washing-prices/"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "{{site}}", "item": "{{url}}/" },
+            { "@type": "ListItem", "position": 2, "name": "Pressure washing prices", "item": "{{url}}/pressure-washing-prices/" }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <!--@header-->
+
+    <main id="content" class="page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol><li><a href="/">{{site}}</a></li><li aria-current="page">Pricing guide</li></ol>
+      </nav>
+
+      <article class="prose">
+        <h1>How much to charge for pressure washing ({{year}})</h1>
+        <p class="lede">
+          A plain guide for owners: what to charge per square foot for each kind of job, how to adjust for dirt and height,
+          and where most new businesses leave money on the table.
+        </p>
+        <p class="updated">Updated {{updatedLong}}</p>
+
+        <div class="answer">
+          <p class="answer-label">Short answer</p>
+          <p>
+            Most residential pressure washing is priced by area. Expect about <strong>{{range:driveway}}</strong> for concrete,
+            <strong>{{range:house-vinyl}} of living area</strong> for a vinyl house wash, and <strong>{{range:roof}}</strong>
+            for a roof soft wash, with a <strong>minimum job charge around {{min}}</strong> so small jobs still pay.
+          </p>
+        </div>
+
+        <h2>Price per square foot, by job</h2>
+        <p>
+          "Our default" is the starting price in the {{site}} calculator. The range shows what owners commonly charge across the US.
+          The example uses a typical size and normal condition.
+        </p>
+        <!--@table:all-->
+        <p>
+          House wash prices use the home's <strong>living area</strong> (the square footage on the listing or tax record), not the
+          wall area. That's quicker to get on the phone, and it's what the calculator expects. Fences and gutters are priced per
+          linear foot.
+        </p>
+
+        <h2>How to price a job, step by step</h2>
+        <ol>
+          <li><strong>Measure.</strong> Length times width for flatwork and decks, living area for houses, running feet for fences and gutters. Satellite views in a free map app are close enough to quote from.</li>
+          <li><strong>Multiply by your rate.</strong> Start from the table above and adjust for your market.</li>
+          <li><strong>Adjust for condition.</strong> Moderate buildup adds about {{cond:moderate}}; heavy staining, mildew or years of neglect about {{cond:heavy}}.</li>
+          <li><strong>Adjust for height.</strong> A second story adds about {{story:2}} to house, roof and gutter work; a third story about {{story:3}}.</li>
+          <li><strong>Add extras.</strong> Oil stains, rust, sealing and staining are priced on top, not buried in the base price.</li>
+          <li><strong>Check the minimum.</strong> If the total comes in under your minimum, raise it to the minimum.</li>
+        </ol>
+
+        <h3>Worked example: a stained driveway</h3>
+        <div class="math">
+          <p>600 sq ft driveway × {{rate:driveway}} = {{price:driveway:600}}</p>
+          <p>Heavy staining ({{cond:heavy}}) → {{price:driveway:600:heavy}}</p>
+          <p>2 oil stains × {{addon:oil-stain}} → {{addonprice:oil-stain:2}}</p>
+          <p class="math-total">Quote: {{jobtotal:driveway:600:heavy:1:oil-stain*2}}</p>
+        </div>
+
+        <h3>Worked example: a two-story house</h3>
+        <div class="math">
+          <p>2,000 sq ft vinyl house × {{rate:house-vinyl}} = {{price:house-vinyl:2000}}</p>
+          <p class="math-total">Second story ({{story:2}}) → {{price:house-vinyl:2000:light:2}}</p>
+        </div>
+
+        <div class="cta">
+          <h2>Skip the math</h2>
+          <p>Enter the size and condition and the calculator does the rest, then makes a PDF quote you can text to the customer.</p>
+          <a class="btn btn-primary btn-large" href="/">Open the free calculator</a>
+        </div>
+
+        <h2>Set a minimum job charge</h2>
+        <p>
+          A 150 sq ft walkway at {{rate:sidewalk}} is only {{price:sidewalk}}, but it still takes the drive, the setup, the cleanup
+          and the drive home. That's why almost every established owner has a minimum, usually between $150 and $250. Our default is
+          <strong>{{min}}</strong>. If a customer only wants a small job, the minimum is a good reason to offer a second area
+          (steps, a patio, the walkway) and make the trip worth it for both of you.
+        </p>
+
+        <h2>Add-ons and their prices</h2>
+        <p>These are charged on top of the cleaning price. Listing them as separate lines also shows the customer what they're paying for.</p>
+        <!--@addons-->
+
+        <h2>Prices change a lot by region</h2>
+        <p>
+          The same driveway can be a {{price:driveway}} job in one town and twice that a few states away. In Housecall Pro's invoice data,
+          the middle range for a driveway is roughly $135–$350 in the Southeast and $200–$500 in the West, and house washes in the
+          Northwest and West run well above the rest of the country. A rough guide:
+        </p>
+        <ul>
+          <li><strong>Lower-cost and rural areas:</strong> about 15% below the defaults.</li>
+          <li><strong>Average US markets:</strong> the defaults as they are.</li>
+          <li><strong>Expensive metros and the West Coast:</strong> 20% to 50% above.</li>
+        </ul>
+        <p>
+          The best check is local: ask a few customers what they were quoted before, and look at what busy competitors charge.
+          If you're booked solid weeks out, your prices are probably too low.
+        </p>
+
+        <h2>Check your price against your hourly rate</h2>
+        <p>
+          Owners who post their numbers mostly aim for $100–$200 per hour on site. A surface cleaner covers around
+          1,500–2,000 sq ft of concrete an hour, which is why flatwork priced by the square foot still pays well even at lower rates.
+          After a job, divide the price by the hours it took. If it's well under your target, raise that job's rate in the calculator.
+        </p>
+
+        <h2>Common pricing mistakes</h2>
+        <ul>
+          <li><strong>No minimum.</strong> Small jobs at square-foot prices lose money once you count travel and setup.</li>
+          <li><strong>Free second stories.</strong> Height means ladders, more chemical and more risk. Charge for it.</li>
+          <li><strong>Hiding the extras.</strong> Oil stains and sealing take real time. Quote them as their own lines.</li>
+          <li><strong>Guessing the size.</strong> A quick measurement or satellite check avoids quotes that are off by half.</li>
+          <li><strong>Racing to the bottom.</strong> Winning every quote usually means you're too cheap. A clear, professional quote wins jobs at a fair price.</li>
+        </ul>
+
+        <h2>Pricing guides by job</h2>
+        <ul>
+          <li><a href="/driveway-cleaning-price/">Driveway and concrete cleaning prices</a></li>
+          <li><a href="/house-washing-price/">House washing and soft washing prices</a></li>
+          <li><a href="/roof-gutter-cleaning-price/">Roof soft wash and gutter brightening prices</a></li>
+          <li><a href="/deck-fence-cleaning-price/">Deck and fence cleaning prices</a></li>
+          <li><a href="/pressure-washing-quote-template/">What to put on a pressure washing quote</a></li>
+        </ul>
+
+        <h2>Where these numbers come from</h2>
+        <p>
+          The defaults come from owner pricing guides and invoice data published in 2025 and 2026, cross-checked against homeowner
+          cost guides (which usually run higher than what owners actually charge). Main sources:
+        </p>
+        <ul class="small">
+          <li><a href="https://housecallpro.com/resources/how-to-price-pressure-washing-jobs" rel="nofollow">Housecall Pro pressure washing pricing guide</a> (invoice data and regional ranges)</li>
+          <li><a href="https://getjobber.com/academy/pressure-washing/how-to-price-pressure-washing-jobs/" rel="nofollow">Jobber Academy: how to price pressure washing jobs</a></li>
+          <li><a href="https://www.zarla.com/guides/how-much-to-charge-for-pressure-washing" rel="nofollow">Zarla: how much to charge for pressure washing</a></li>
+          <li><a href="https://soapandsqueegee.com/guides/how-much-to-charge-for-pressure-washing" rel="nofollow">Soap &amp; Squeegee price guide</a> (condition surcharges)</li>
+          <li><a href="https://morepressurewashingjobs.com/guides/pricing-and-quoting-pressure-washing/" rel="nofollow">More Pressure Washing Jobs: pricing and quoting</a></li>
+          <li><a href="https://pressurewashingresource.com/community/t/what-is-your-average-rates-on-residential-washing/24666" rel="nofollow">Pressure Washing Resource forum: owners' residential rates</a></li>
+          <li><a href="https://www.thumbtack.com/p/power-washing-prices" rel="nofollow">Thumbtack</a> and <a href="https://www.fixr.com/costs/pressure-wash-house" rel="nofollow">Fixr</a> homeowner cost guides</li>
+        </ul>
+      </article>
+    </main>
+
+    <!--@footer-->
+  </body>
+</html>

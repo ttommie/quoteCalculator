@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Much to Charge for a House Wash ({{year}} Soft Wash Prices) | {{site}}</title>
+    <meta name="description" content="House washing and soft washing prices per square foot for vinyl, brick and stucco, with second-story surcharges and a worked example." />
+    <!--@head-->
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "How Much to Charge for a House Wash ({{year}})",
+          "dateModified": "{{updated}}",
+          "author": { "@type": "Organization", "name": "{{site}}" },
+          "publisher": { "@type": "Organization", "name": "{{site}}" },
+          "mainEntityOfPage": "{{url}}/house-washing-price/"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "{{site}}", "item": "{{url}}/" },
+            { "@type": "ListItem", "position": 2, "name": "Pressure washing prices", "item": "{{url}}/pressure-washing-prices/" },
+            { "@type": "ListItem", "position": 3, "name": "House washing prices", "item": "{{url}}/house-washing-price/" }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <!--@header-->
+
+    <main id="content" class="page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol><li><a href="/">{{site}}</a></li><li><a href="/pressure-washing-prices/">Pricing guide</a></li><li aria-current="page">House washing</li></ol>
+      </nav>
+
+      <article class="prose">
+        <h1>How much to charge for a house wash ({{year}})</h1>
+        <p class="lede">House washes are usually your biggest regular ticket. Price them by the home's size, the siding and the number of stories.</p>
+        <p class="updated">Updated {{updatedLong}}</p>
+
+        <div class="answer">
+          <p class="answer-label">Short answer</p>
+          <p>
+            Charge about <strong>{{rate:house-vinyl}} of living area</strong> for vinyl siding. A {{size:house-vinyl}} single-story
+            home comes to about <strong>{{price:house-vinyl}}</strong>, or <strong>{{price:house-vinyl:2000:light:2}}</strong>
+            with a second story.
+          </p>
+        </div>
+
+        <h2>House wash prices by siding</h2>
+        <!--@table:House-->
+
+        <h2>Living area or wall area?</h2>
+        <p>
+          Price guides mix two ways of measuring a house, often without saying which. <strong>Living area</strong> is the square footage
+          on the listing or tax record, so you can quote it over the phone. <strong>Wall area</strong> is the actual siding surface,
+          which is more exact but needs measuring. The rates on this page, and in the calculator, are per square foot of
+          <strong>living area</strong>. If you price by wall area, expect a higher rate, around $0.20 per sq ft of siding for vinyl.
+        </p>
+
+        <h2>What raises the price</h2>
+        <ul>
+          <li><strong>Stories.</strong> A second story adds about {{story:2}} and a third about {{story:3}}: longer reach, more chemical, more time on ladders.</li>
+          <li><strong>Siding.</strong> Brick ({{rate:house-brick}}) and stucco ({{rate:house-stucco}}) absorb more solution and take longer to rinse than vinyl.</li>
+          <li><strong>Condition.</strong> Heavy mildew on the north side, or a house that's never been washed, adds about {{cond:heavy}}.</li>
+          <li><strong>Access.</strong> Tight side yards, landscaping to protect and steep grades all add time. Use a custom line in the quote for unusual work.</li>
+        </ul>
+
+        <h2>Example quote</h2>
+        <div class="math">
+          <p>2,000 sq ft two-story vinyl home × {{rate:house-vinyl}} = {{price:house-vinyl:2000}}</p>
+          <p>Second story ({{story:2}}) → {{price:house-vinyl:2000:light:2}}</p>
+          <p class="math-total">House wash: {{price:house-vinyl:2000:light:2}}</p>
+        </div>
+        <p>Add gutter brightening on the same visit (150 ft on two stories is {{price:gutters:150:light:2}}) as its own line, so the customer can say yes to one or both.</p>
+        <p>Gutters and the driveway are natural extras on a house wash visit.</p>
+
+        <div class="cta">
+          <h2>Price this house in the calculator</h2>
+          <p>Opens the calculator with a vinyl house wash added. Set the size and stories, then send a PDF quote.</p>
+          <a class="btn btn-primary btn-large" href="{{link:house-vinyl}}">Price a house wash now</a>
+        </div>
+
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="/pressure-washing-prices/">Full pressure washing price guide</a></li>
+          <li><a href="/roof-gutter-cleaning-price/">Roof soft wash and gutter prices</a></li>
+          <li><a href="/driveway-cleaning-price/">Driveway cleaning prices</a></li>
+        </ul>
+      </article>
+    </main>
+
+    <!--@footer-->
+  </body>
+</html>

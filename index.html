@@ -3,12 +3,109 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>Pressure Washing Quote Calculator</title>
-    <meta name="description" content="Free pressure washing price calculator for business owners. Price driveways, house washes, decks, fences and roofs in under a minute." />
+    <title>Free Pressure Washing Price Calculator &amp; Quote Maker ({{year}}) | {{site}}</title>
+    <meta name="description" content="Price driveways, house washes, roofs, decks and fences in under a minute, then send a professional PDF quote. Free, no sign-up, made for pressure washing owners." />
+    <!--@head-->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "{{site}} Pressure Washing Price Calculator",
+        "url": "{{url}}/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free price calculator and PDF quote maker for pressure washing businesses.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
-  <body>
-    <div id="app"></div>
+  <body class="has-calc">
+    <!--@header-->
+
+    <main id="content">
+      <div class="calc-intro">
+        <div>
+          <h1>Pressure Washing Price Calculator</h1>
+          <p>Price a job in under a minute, then send a professional PDF quote. Free, no sign-up.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" data-open-prices hidden>My prices</button>
+      </div>
+
+      <div id="app">
+        <noscript><p class="layout">The calculator needs JavaScript turned on. The <a href="/pressure-washing-prices/">pricing guide</a> works without it.</p></noscript>
+      </div>
+
+      <div class="home-more">
+        <section aria-labelledby="how-h">
+          <h2 id="how-h">How it works</h2>
+          <ol class="steps">
+            <li>
+              <h3>Add the jobs</h3>
+              <p>Pick a driveway, house wash, roof or anything else, enter the size and how dirty it is.</p>
+            </li>
+            <li>
+              <h3>Check the price</h3>
+              <p>Every line is priced as you type, including add-ons, second stories and your minimum charge.</p>
+            </li>
+            <li>
+              <h3>Send the quote</h3>
+              <p>Make a PDF with your logo and the customer's details, then download it, share it or copy it into a text.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="where-h" class="prose" style="max-width: 760px">
+          <h2 id="where-h">Where the starting prices come from</h2>
+          <p>
+            The default rates, such as {{rate:driveway}} for a driveway and {{rate:house-vinyl}} of living area for a vinyl house wash,
+            come from published owner price guides and real invoice data from 2025 and 2026. They sit in the middle of what
+            owners charge across the US, so treat them as a starting point. Tap <strong>My prices</strong> to set your own rates;
+            they're saved on your phone or computer for next time.
+          </p>
+          <p><a href="/pressure-washing-prices/">See the full price guide and how each price is worked out</a>.</p>
+        </section>
+
+        <section aria-labelledby="guides-h">
+          <h2 id="guides-h">Pricing guides</h2>
+          <ul class="guide-links">
+            <li><a href="/pressure-washing-prices/">How much to charge for pressure washing</a></li>
+            <li><a href="/driveway-cleaning-price/">How much to charge for a driveway</a></li>
+            <li><a href="/house-washing-price/">How much to charge for a house wash</a></li>
+            <li><a href="/roof-gutter-cleaning-price/">Roof soft wash and gutter prices</a></li>
+            <li><a href="/deck-fence-cleaning-price/">Deck and fence cleaning prices</a></li>
+            <li><a href="/pressure-washing-quote-template/">Pressure washing quote template</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="faq-h">
+          <h2 id="faq-h">Questions</h2>
+          <div class="faq">
+            <details>
+              <summary>Is it really free?</summary>
+              <p>Yes. The calculator and PDF quotes are free with no sign-up. Free quotes carry a small "Made with {{site}}" line at the bottom.</p>
+            </details>
+            <details>
+              <summary>Where are my prices and customer details stored?</summary>
+              <p>Only in your browser, on your own phone or computer. Nothing is sent to us. If you clear your browser data, they're gone, so keep a copy of quotes you send.</p>
+            </details>
+            <details>
+              <summary>Can I change the prices?</summary>
+              <p>Yes. Tap <strong>My prices</strong> to set your own rate for every job and add-on, your minimum charge, travel fee and surcharges.</p>
+            </details>
+            <details>
+              <summary>Does it work on my phone?</summary>
+              <p>It's built for phones first, so you can quote from the truck. On a phone, Share sends the PDF straight to a text or email.</p>
+            </details>
+            <details>
+              <summary>How is a house wash measured?</summary>
+              <p>By the home's living area in square feet, the number on the listing or tax record, with a surcharge for second and third stories.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!--@footer-->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

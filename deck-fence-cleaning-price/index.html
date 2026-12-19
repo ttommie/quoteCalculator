@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Much to Charge to Pressure Wash a Deck or Fence ({{year}}) | {{site}}</title>
+    <meta name="description" content="Deck cleaning prices per square foot and fence cleaning prices per linear foot, for wood, composite and vinyl, plus staining and sealing add-ons." />
+    <!--@head-->
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "How Much to Charge to Pressure Wash a Deck or Fence ({{year}})",
+          "dateModified": "{{updated}}",
+          "author": { "@type": "Organization", "name": "{{site}}" },
+          "publisher": { "@type": "Organization", "name": "{{site}}" },
+          "mainEntityOfPage": "{{url}}/deck-fence-cleaning-price/"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "{{site}}", "item": "{{url}}/" },
+            { "@type": "ListItem", "position": 2, "name": "Pressure washing prices", "item": "{{url}}/pressure-washing-prices/" },
+            { "@type": "ListItem", "position": 3, "name": "Deck and fence prices", "item": "{{url}}/deck-fence-cleaning-price/" }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <!--@header-->
+
+    <main id="content" class="page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol><li><a href="/">{{site}}</a></li><li><a href="/pressure-washing-prices/">Pricing guide</a></li><li aria-current="page">Decks and fences</li></ol>
+      </nav>
+
+      <article class="prose">
+        <h1>How much to charge to pressure wash a deck or fence ({{year}})</h1>
+        <p class="lede">Wood needs a gentler touch than concrete, which means more time per square foot. Price decks and fences above flatwork, and sell the staining.</p>
+        <p class="updated">Updated {{updatedLong}}</p>
+
+        <div class="answer">
+          <p class="answer-label">Short answer</p>
+          <p>
+            Charge about <strong>{{rate:deck-wood}}</strong> for a wood deck and <strong>{{rate:fence-wood}}</strong> for a 6 ft wood fence
+            (one side). A {{size:deck-wood}} deck comes to about <strong>{{price:deck-wood}}</strong>, and {{size:fence-wood}} of fence
+            about <strong>{{price:fence-wood}}</strong>.
+          </p>
+        </div>
+
+        <h2>Deck and fence prices</h2>
+        <!--@table:Decks & fences-->
+
+        <h2>How to measure</h2>
+        <ul>
+          <li><strong>Decks:</strong> length times width of the deck boards. Add stairs and railings as a custom line if they're a lot of work.</li>
+          <li><strong>Fences:</strong> running length in feet. These rates are for a standard 6 ft fence, one side. For both sides, double the length. For a 4 ft fence, use about two-thirds of the rate.</li>
+        </ul>
+
+        <h2>Wood, composite and vinyl</h2>
+        <p>
+          Wood takes low pressure and care so the grain doesn't fur, which is why it's priced highest. Composite decks ({{rate:deck-composite}})
+          and vinyl fences ({{rate:fence-vinyl}}) usually clean faster with a soft wash, though price guides disagree on composite and
+          some put it above wood. Adjust to what the job actually takes you.
+        </p>
+
+        <h2>Staining and sealing</h2>
+        <p>
+          A freshly cleaned deck or fence is the best time to sell staining or sealing, and it's often worth more than the cleaning itself.
+        </p>
+        <!--@addons:seal-deck,stain-fence-->
+        <div class="math">
+          <p>400 sq ft wood deck × {{rate:deck-wood}} = {{price:deck-wood:400}}</p>
+          <p>Stain and seal × {{addon:seal-deck}} → {{addonprice:seal-deck:400}}</p>
+          <p class="math-total">Total: {{jobtotal:deck-wood:400:light:1:seal-deck}}</p>
+        </div>
+
+        <div class="cta">
+          <h2>Price this deck in the calculator</h2>
+          <p>Opens the calculator with a wood deck added. Set the size and add staining, then send a PDF quote.</p>
+          <a class="btn btn-primary btn-large" href="{{link:deck-wood}}">Price a deck now</a>
+        </div>
+
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="/pressure-washing-prices/">Full pressure washing price guide</a></li>
+          <li><a href="/driveway-cleaning-price/">Driveway cleaning prices</a></li>
+          <li><a href="/house-washing-price/">House washing prices</a></li>
+        </ul>
+      </article>
+    </main>
+
+    <!--@footer-->
+  </body>
+</html>
