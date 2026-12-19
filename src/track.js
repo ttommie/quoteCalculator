@@ -8,7 +8,7 @@ const ACTIONS = new Set(['download', 'share', 'copy', 'email', 'text']);
 export function track(action) {
   if (import.meta.env.DEV || !ACTIONS.has(action)) return;
   try {
-    navigator.sendBeacon?.('/api/event', JSON.stringify({ action }));
+    navigator.sendBeacon?.(`${import.meta.env.BASE_URL}api/event`, JSON.stringify({ action }));
   } catch {
     // Counting must never get in the way of sending a quote.
   }

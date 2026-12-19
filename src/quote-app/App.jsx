@@ -168,6 +168,8 @@ function StepHeader({ step, canReach, go }) {
   );
 }
 
+const BASE = import.meta.env.BASE_URL; // '/' or '/quoteCalculator/' on GitHub Pages
+
 export default function App({ store }) {
   const q = useQuoteState(store);
   const { result, act } = q;
@@ -259,15 +261,15 @@ export default function App({ store }) {
           Here "Start a quote" is the current page, so it goes back to Jobs. */}
       <header>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6">
-          <a href="/" className="flex items-center gap-2 font-display text-xl font-bold text-clean-50" aria-label="QuoteTruck home">
+          <a href={`${BASE}`} className="flex items-center gap-2 font-display text-xl font-bold text-clean-50" aria-label="QuoteTruck home">
             <LogoMark size={24} className="shrink-0" /><span>QuoteTruck</span>
           </a>
           <nav aria-label="Main" className="flex items-center gap-1 text-sm">
-            <a href="/" className="inline-flex h-10 items-center rounded-md px-2.5 text-clean-200 transition-colors hover:text-white sm:px-3">Home</a>
-            <a href="/pressure-washing-prices/" className="hidden rounded-md px-3 py-2 text-clean-200 transition-colors hover:text-white sm:inline-block">Price guide</a>
-            <a href="/pressure-washing-quote-template/" className="hidden rounded-md px-3 py-2 text-clean-200 transition-colors hover:text-white sm:inline-block">Quote template</a>
+            <a href={`${BASE}`} className="inline-flex h-10 items-center rounded-md px-2.5 text-clean-200 transition-colors hover:text-white sm:px-3">Home</a>
+            <a href={`${BASE}pressure-washing-prices/`} className="hidden rounded-md px-3 py-2 text-clean-200 transition-colors hover:text-white sm:inline-block">Price guide</a>
+            <a href={`${BASE}pressure-washing-quote-template/`} className="hidden rounded-md px-3 py-2 text-clean-200 transition-colors hover:text-white sm:inline-block">Quote template</a>
             <a
-              href="/quote/"
+              href={`${BASE}quote/`}
               aria-current="page"
               className="ml-1 inline-flex h-10 items-center whitespace-nowrap rounded-lg border border-go/60 bg-[#172435] px-3.5 font-semibold text-clean-100 transition-colors hover:border-go/85 hover:bg-[#213247] sm:px-4"
               onClick={(e) => { e.preventDefault(); go('jobs'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}

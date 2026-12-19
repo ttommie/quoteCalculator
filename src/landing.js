@@ -1,7 +1,7 @@
 // Old links like /?job=driveway (shared before the quote maker moved to /quote/)
 // still open that job.
 if (new URLSearchParams(location.search).has('job')) {
-  location.replace(`/quote/${location.search}`);
+  location.replace(`${import.meta.env.BASE_URL}quote/${location.search}`);
 }
 
 playWalkthrough(document.getElementById('walkthrough'));

@@ -6,8 +6,21 @@ import devQuoteSaver, { QUOTE_DIR } from './build/dev-quote-saver.js';
 
 const root = import.meta.dirname;
 
+// Where the site is served from: '/' locally and on its own domain, or a
+// folder such as '/quoteCalculator/' on GitHub Pages (set by the deploy).
+const base = process.env.BASE_PATH || '/';
+
+/** Points the site's own links (href="/quote/") into `base` once the page is built. */
+function baseLinks() {
+  if (base === '/') return null;
+  const skip = base.slice(1); // already inside base, e.g. assets Vite rewrote
+  const re = new RegExp(`(\\s(?:href|src|content)=")/(?!/|${skip})`, 'g');
+  return { name: 'base-links', transformIndexHtml: { order: 'post', handler: (html) => html.replace(re, `$1${base}`) } };
+}
+
 export default defineConfig({
-  plugins: [sitePlugin(), react(), tailwindcss(), devQuoteSaver()],
+  base,
+  plugins: [sitePlugin(), react(), tailwindcss(), devQuoteSaver(), baseLinks()],
   resolve: { alias: { '@': `${root}/src` } },
   // Saved test quotes shouldn't make the dev server reload.
   server: { watch: { ignored: [`**/${QUOTE_DIR}/**`] } },

@@ -5,7 +5,8 @@ export default {
   name: 'QuoteTruck',
   /** Live address, used for canonical links, the sitemap and link previews.
    * Placeholder until the site is deployed in Phase 4. */
-  url: 'https://quotetruck.pages.dev',
+  // The deploy sets SITE_URL (for example the GitHub Pages address).
+  url: (globalThis.process?.env?.SITE_URL || 'https://quotetruck.pages.dev').replace(/\/$/, ''),
   /** Feedback form (e.g. a free Tally form). Leave empty to hide the links. */
   feedbackUrl: '',
   /** Year shown in page titles; update once a year. */
