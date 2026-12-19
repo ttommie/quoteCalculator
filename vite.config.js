@@ -1,14 +1,18 @@
 import { defineConfig } from 'vite';
 import sitePlugin, { findPages } from './build/site-plugin.js';
+import devQuoteSaver, { QUOTE_DIR } from './build/dev-quote-saver.js';
 
 const root = import.meta.dirname;
 
 export default defineConfig({
-  plugins: [sitePlugin()],
+  plugins: [sitePlugin(), devQuoteSaver()],
+  // Saved test quotes shouldn't make the dev server reload.
+  server: { watch: { ignored: [`**/${QUOTE_DIR}/**`] } },
   build: {
     rollupOptions: {
-      // Every folder with an index.html is a page (see build/site-plugin.js).
-      input: findPages(root),
+      // Every folder with an index.html is a page (see build/site-plugin.js),
+      // plus the "page not found" page Cloudflare shows for unknown addresses.
+      input: [...findPages(root), `${root}/404.html`],
     },
   },
   test: {

@@ -334,3 +334,4 @@ input[aria-invalid="true"] { border-color: var(--danger); }
   body.has-calc { padding-bottom: 76px; }
   .has-calc .layout { padding-bottom: var(--space-4); }
 }
+.qd-feedback { margin-top: var(--space-2); color: var(--muted); }

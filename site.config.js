@@ -6,6 +6,8 @@ export default {
   /** Live address, used for canonical links, the sitemap and link previews.
    * Placeholder until the site is deployed in Phase 4. */
   url: 'https://quotetruck.pages.dev',
+  /** Feedback form (e.g. a free Tally form). Leave empty to hide the links. */
+  feedbackUrl: '',
   /** Year shown in page titles; update once a year. */
   year: 2027,
   /** When the guide content was last reviewed (yyyy-mm-dd). */

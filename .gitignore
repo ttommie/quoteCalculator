@@ -4,3 +4,7 @@ dist/
 .env.*
 *.log
 .DS_Store
+.wrangler/
+
+# Test quote PDFs saved by the dev server
+quote-pdf-test/

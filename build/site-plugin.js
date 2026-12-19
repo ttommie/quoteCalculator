@@ -21,7 +21,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 /** Every page: any index.html in the project, outside build output and packages. */
 export function findPages(root) {
-  const skip = new Set(['node_modules', 'dist', '.git', '.claude', 'docs', 'src', 'public', 'build']);
+  const skip = new Set(['quote-pdf-test', 'node_modules', 'dist', '.git', '.claude', 'docs', 'src', 'public', 'build']);
   const pages = [];
   const walk = (dir) => {
     for (const name of readdirSync(dir)) {
@@ -179,8 +179,9 @@ function headTags(html, path) {
   const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? site.name;
   const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
   const canonical = site.url + path;
-  return `
-    <link rel="canonical" href="${canonical}">
+  const notFound = path.endsWith('404.html');
+  return `${notFound ? '' : `
+    <link rel="canonical" href="${canonical}">`}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="theme-color" content="#ffffff">
@@ -229,7 +230,8 @@ function footer() {
         <h2>${site.name}</h2>
         <ul>
           <li><a href="/">Price calculator</a></li>
-          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/privacy/">Privacy</a></li>${site.feedbackUrl ? `
+          <li><a href="${esc(site.feedbackUrl)}" rel="noopener">Send feedback</a></li>` : ''}
         </ul>
       </nav>
     </div>

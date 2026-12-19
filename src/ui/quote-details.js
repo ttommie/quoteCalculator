@@ -7,6 +7,8 @@ import { buildQuoteDocument, quoteFileName, DEFAULT_TERMS, parseIsoDate, addDays
 import { quoteToText } from '../quote/text.js';
 import { createQuotePdf, preloadPdf } from '../quote/pdf.js';
 import { esc } from './format.js';
+import { track } from '../track.js';
+import site from '../../site.config.js';
 
 const LOGO_MAX = { w: 600, h: 300 };
 
@@ -66,6 +68,11 @@ function downloadBlob(blob, name) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  // While testing with `npm run dev`, keep a copy in the project's quote-pdf-test
+  // folder (see build/dev-quote-saver.js). Never runs on the live site.
+  if (import.meta.env.DEV) {
+    fetch(`/__save-quote?name=${encodeURIComponent(name)}`, { method: 'POST', body: blob }).catch(() => {});
+  }
 }
 
 const canShareFiles = () => {
@@ -176,6 +183,7 @@ export function openQuoteDetails(store) {
 
       <footer class="qd-actions">
         <p class="qd-status" role="status" aria-live="polite" data-status></p>
+        ${site.feedbackUrl ? `<p class="qd-feedback small" data-feedback hidden>How did it go? <a href="${esc(site.feedbackUrl)}" target="_blank" rel="noopener">Tell us in 1 minute</a></p>` : ''}
         <div class="qd-buttons">
           <button type="button" class="btn btn-primary" data-action="download">Download PDF</button>
           <button type="button" class="btn btn-secondary" data-action="share" ${canShareFiles() ? '' : 'hidden'}>Share</button>
@@ -189,6 +197,12 @@ export function openQuoteDetails(store) {
   const say = (msg, kind = '') => {
     status.textContent = msg;
     status.dataset.kind = kind;
+  };
+  /** A quote went out: count it and offer the feedback link. */
+  const done = (action) => {
+    track(action);
+    const fb = $('[data-feedback]');
+    if (fb) fb.hidden = false;
   };
 
   // ---------- Building the quote ----------
@@ -300,6 +314,7 @@ export function openQuoteDetails(store) {
           const { blob, name } = await buildPdf();
           downloadBlob(blob, name);
           store.markQuoteSent();
+          done('download');
           say(`Downloaded ${name}`, 'ok');
         } catch {
           say('Something went wrong making the PDF. Please try again.', 'error');
@@ -329,11 +344,13 @@ export function openQuoteDetails(store) {
           const doc = buildDoc();
           await navigator.share({ files: [file], title: `Quote ${doc.number}` });
           store.markQuoteSent();
+          done('share');
           say('Shared.', 'ok');
         } catch (err) {
           if (err?.name === 'AbortError') return; // closed the share menu
           downloadBlob(fresh.blob, fresh.name);
           store.markQuoteSent();
+          done('download');
           say(`Sharing didn't work here, so the PDF was downloaded instead.`, 'ok');
         }
         break;
@@ -344,6 +361,7 @@ export function openQuoteDetails(store) {
         try {
           await copyText(quoteToText(buildDoc()));
           store.markQuoteSent();
+          done('copy');
           say('Quote copied. Paste it into a text or email.', 'ok');
         } catch {
           say('Could not copy on this device.', 'error');
