@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "phone": "vite --host",
+    "start": "vite build && wrangler pages dev dist --port 8788 --kv EVENTS --binding STATS_KEY=local",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run"

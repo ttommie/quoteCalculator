@@ -54,42 +54,53 @@
 - Pick a product name and (optionally) buy the domain.
 - **Checkpoint:** you review the copy and the name.
 
-## Phase 4: Launch
+## Phase 4: Launch-ready on your computer (done)
 
-- Deploy to Cloudflare Pages, connect domain.
-- Add free, privacy-friendly analytics (Cloudflare Web Analytics) to see visits and PDF downloads.
-- A simple feedback form or link (e.g. a free Tally form).
-- Submit the site to Google Search Console.
+- The full site runs locally with `npm start`, exactly as it will live: pages, page-not-found page, security headers, the quote counter and the private stats page. No accounts needed.
+- Quote counter: download / share / copy counted per day, action name only (code in `functions/`).
+- Feedback link, shown once `feedbackUrl` is set in `site.config.js`.
+- Test quotes downloaded with `npm run dev` are saved to `quote-pdf-test/` (not uploaded to GitHub).
+- End-to-end check of every page and feature; phone test steps in `docs/testing.md`.
+- **Checkpoint:** you try it on your computer and phone.
+
+## Phase 5: Go live (when you're ready)
+
+- Deploy to Cloudflare Pages from GitHub, add the KV store (`EVENTS`) and the `STATS_KEY` secret. The code is already prepared for this.
+- Buy and connect the domain; update `url` in `site.config.js`; redirect the `pages.dev` address with Cloudflare's Bulk Redirects.
+- Turn on Cloudflare Web Analytics (visits, no cookies).
+- Create the Tally feedback form and add its link.
+- Submit the site and sitemap to Google Search Console.
+- Test Share on a real iPhone and Android phone (it needs the https address).
 - **Checkpoint:** live site works end to end on real devices.
 
-## Phase 5: Get real users (you, with Claude helping write posts)
+## Phase 6: Get real users (you, with Claude helping write posts)
 
 - Post as a free tool in r/pressurewashing and 2–3 Facebook groups. Lead with being useful, not with selling. Read each community's self-promotion rules first.
 - Offer to set up custom pricing for anyone who asks.
 - Collect feedback: what's missing, what's confusing, would they pay, for what.
 - **Checkpoint:** decide what goes into the paid tier based on what people actually asked for.
 
-## Phase 6: Paid tier (only once people use the free tool)
+## Phase 7: Paid tier (only once people use the free tool)
 
 - Accounts (Supabase): log in, data synced across devices.
 - Paid features (likely): no footer, custom branding/colors, saved customers and quote history, convert a quote to an invoice, payment link on the invoice, quote templates.
 - Subscriptions through Lemon Squeezy or Stripe.
 - **Checkpoint:** first 10 active users invited to upgrade.
 
-## Phase 7: Expand to more trades
+## Phase 8: Expand to more trades
 
 - Window cleaning, lawn care, junk removal, gutter cleaning, house cleaning: each gets a pricing config and its own landing pages.
 - Shared code, separate search pages, one product.
 
 ---
 
-## What "done" looks like for the first version (Phases 0–4)
+## What "done" looks like for the first version (Phases 0–5)
 
 A live free website where a pressure washer can, on their phone in under 2 minutes, enter a job, see a price, and send the customer a professional PDF quote, with search-friendly pages that can start bringing in visitors.
 
 ## Risks to keep in mind
 
-- **Search traffic is slow.** New sites take weeks to months to rank, so community posting (Phase 5) matters more at first.
+- **Search traffic is slow.** New sites take weeks to months to rank, so community posting (Phase 6) matters more at first.
 - **Pricing varies a lot by region.** Defaults must be easy to change, and should be presented as a starting point.
 - **Community rules.** Some groups ban self-promotion; posting as "I made a free tool, feedback wanted" usually goes over better.
-- **Free features must be good enough to share,** but the paid ones must be worth paying for. Phase 5 feedback decides that line.
+- **Free features must be good enough to share,** but the paid ones must be worth paying for. Phase 6 feedback decides that line.
