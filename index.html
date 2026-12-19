@@ -3,109 +3,317 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Free Pressure Washing Price Calculator &amp; Quote Maker ({{year}}) | {{site}}</title>
+    <title>Free Pressure Washing Quote Maker &amp; Price Calculator ({{year}}) | {{site}}</title>
     <meta name="description" content="Price driveways, house washes, roofs, decks and fences in under a minute, then send a professional PDF quote. Free, no sign-up, made for pressure washing owners." />
-    <!--@head-->
+    <!--@head:landing-->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "{{site}} Pressure Washing Price Calculator",
-        "url": "{{url}}/",
+        "url": "{{url}}/quote/",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Any (web browser)",
         "description": "Free price calculator and PDF quote maker for pressure washing businesses.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     </script>
+    <script type="module" src="/src/landing.js"></script>
   </head>
-  <body class="has-calc">
-    <!--@header-->
+  <body class="home">
+    <!--@header:landing-->
 
     <main id="content">
-      <div class="calc-intro">
-        <div>
-          <h1>Pressure Washing Price Calculator</h1>
-          <p>Price a job in under a minute, then send a professional PDF quote. Free, no sign-up.</p>
+      <!-- Hero: the app walkthrough beside the headline, on the page's drafting-paper grid -->
+      <section class="relative isolate overflow-hidden text-clean-50">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-28 pb-16 sm:px-6 lg:min-h-[min(860px,100dvh)] lg:grid-cols-[0.85fr_1.15fr] lg:gap-10 lg:pt-32 lg:pb-24">
+          <!-- Centered while the drawing sits underneath; left-aligned beside it on wide screens -->
+          <div class="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
+            <h1 class="font-display text-[44px] leading-[0.98] font-bold sm:text-6xl lg:text-7xl">Price the job.<br />Send the quote.</h1>
+            <p class="mx-auto mt-6 max-w-md text-lg lg:mx-0 leading-relaxed text-clean-100 sm:text-xl">A free price calculator and PDF quote maker for pressure washing owners. Works on your phone and your computer.</p>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:justify-start">
+              <a href="/quote/" class="inline-flex h-12 items-center gap-2 rounded-lg bg-go px-6 text-base font-semibold text-go-ink transition-colors hover:bg-go-hover">
+                Start a quote
+              </a>
+              <a href="/pressure-washing-prices/" class="text-clean-100 underline decoration-clean-300/50 underline-offset-4 transition-colors hover:text-white hover:decoration-white">See what to charge</a>
+            </div>
+            <ul class="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 lg:justify-start text-[15px] font-medium text-clean-100"><li class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-go"><path d="M20 6 9 17l-5-5"/></svg>Free</li><li class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-go"><path d="M20 6 9 17l-5-5"/></svg>No sign-up</li><li class="flex items-center gap-1.5"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-go"><path d="M20 6 9 17l-5-5"/></svg>Phone and computer</li></ul>
+          </div>
+
+          <!-- The app plays through one quote by itself (src/landing.js). Without
+               script, or with reduced motion, it rests on the finished PDF. -->
+          <figure id="walkthrough" class="wt mx-auto w-full max-w-[560px] lg:mr-0" data-s="5" role="img" aria-label="QuoteTruck pricing a two-car driveway, a house wash, a sidewalk and a deck, adding up to $899, adding the customer, reviewing the quote, then making the PDF to send">
+            <div aria-hidden="true" class="wt-window relative overflow-hidden rounded-xl bg-background text-foreground shadow-[0_30px_60px_rgb(0_0_0/0.45)] ring-1 ring-white/10">
+              <div class="flex h-8 items-center gap-1.5 border-b border-border bg-card px-3">
+                <span class="size-2.5 rounded-full bg-muted-foreground/40"></span><span class="size-2.5 rounded-full bg-muted-foreground/40"></span><span class="size-2.5 rounded-full bg-muted-foreground/40"></span>
+              </div>
+              <div class="flex items-center justify-between px-4 pt-3 pb-2">
+                <span class="font-display flex items-center gap-1.5 text-[14px] font-bold"><!--@logo:15-->{{site}}</span>
+                <span class="text-[11px] text-muted-foreground">My prices</span>
+              </div>
+              <div class="px-4">
+                <div class="grid grid-cols-4 gap-1.5 text-[11px] text-muted-foreground">
+                  <span class="wt-step flex flex-col gap-1" data-step="1"><span class="wt-seg h-1.5 rounded-full"></span>Jobs</span>
+                  <span class="wt-step flex flex-col gap-1" data-step="2"><span class="wt-seg h-1.5 rounded-full"></span>Customer</span>
+                  <span class="wt-step flex flex-col gap-1" data-step="3"><span class="wt-seg h-1.5 rounded-full"></span>Review</span>
+                  <span class="wt-step flex flex-col gap-1" data-step="4"><span class="wt-seg h-1.5 rounded-full"></span>Send</span>
+                </div>
+              </div>
+
+              <div class="wt-body relative mt-2 h-[304px]">
+                <!-- 1. Pick a job -->
+                <section class="wt-screen wt-pick px-4 pt-2">
+                  <p class="font-display text-lg font-semibold">Pick a job</p>
+                  <div class="mt-2 grid grid-cols-2 gap-2">
+                    <span class="wt-tile" data-tap="tile"><span class="grid size-9 place-items-center rounded-lg bg-secondary text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg></span><span class="text-[13px] font-medium">Driveway</span></span>
+                    <span class="wt-tile" ><span class="grid size-9 place-items-center rounded-lg bg-secondary text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span class="text-[13px] font-medium">House wash</span></span>
+                    <span class="wt-tile" ><span class="grid size-9 place-items-center rounded-lg bg-secondary text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg></span><span class="text-[13px] font-medium">Sidewalk</span></span>
+                    <span class="wt-tile" ><span class="grid size-9 place-items-center rounded-lg bg-secondary text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path></svg></span><span class="text-[13px] font-medium">Roof</span></span>
+                  </div>
+                </section>
+
+                <!-- 2. Size, dirt and add-ons -->
+                <section class="wt-screen wt-edit px-4 pt-2">
+                  <div class="flex items-baseline justify-between"><p class="font-display text-lg font-semibold">Driveway</p><p class="font-display text-lg font-semibold tnum" data-count="job">$314</p></div>
+                  <p class="mt-1.5 text-[11px] text-muted-foreground">Size <span class="wt-size text-foreground">· 600 sq ft</span></p>
+                  <div class="wt-track mt-1 grid grid-cols-3 gap-[3px]"><span class="wt-chip" ><span class="font-medium">1 car</span></span><span class="wt-chip" data-on="size" data-tap="size"><span class="font-medium">2 car</span></span><span class="wt-chip" ><span class="font-medium">3 car</span></span></div>
+                  <p class="mt-2.5 text-[11px] text-muted-foreground">How dirty</p>
+                  <div class="wt-track mt-1 grid grid-cols-3 gap-[3px]"><span class="wt-chip" ><span class="font-medium">Light</span></span><span class="wt-chip" ><span class="font-medium">Normal</span></span><span class="wt-chip" data-on="dirt" data-tap="dirt"><span class="font-medium">Heavy</span><span class="block text-[10px] opacity-70">+30%</span></span></div>
+                  <div class="wt-addon mt-2.5 flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2">
+                    <span class="leading-tight"><span class="block text-[12px] font-medium">Oil stain treatment</span><span class="block text-[11px] text-muted-foreground">$40 each</span></span>
+                    <span class="flex items-center gap-2 text-[12px]"><span class="wt-qty tnum">× 2</span><span class="grid size-7 place-items-center rounded-md border border-input" data-tap="addon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span></span>
+                  </div>
+                </section>
+
+                <!-- 3. The rest of the jobs -->
+                <section class="wt-screen wt-list space-y-1.5 px-4 pt-2">
+                  <div class="flex items-baseline justify-between"><p class="font-display text-lg font-semibold">Jobs</p><span class="text-[11px] text-muted-foreground">4 jobs</span></div>
+                  <div class="wt-row" data-row="1"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg></span><span class="min-w-0 flex-1 leading-tight"><span class="block text-[13px] font-medium">Driveway</span><span class="block truncate text-[11px] text-muted-foreground">600 sq ft · Heavy · oil stain × 2</span></span><span class="font-display text-[15px] font-semibold tnum">$314</span></div>
+                  <div class="wt-row" data-row="2"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span class="min-w-0 flex-1 leading-tight"><span class="block text-[13px] font-medium">House wash</span><span class="block truncate text-[11px] text-muted-foreground">2,000 sq ft · 2 stories</span></span><span class="font-display text-[15px] font-semibold tnum">$390</span></div>
+                  <div class="wt-row" data-row="3"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg></span><span class="min-w-0 flex-1 leading-tight"><span class="block text-[13px] font-medium">Sidewalk</span><span class="block truncate text-[11px] text-muted-foreground">150 sq ft</span></span><span class="font-display text-[15px] font-semibold tnum">$30</span></div>
+                  <div class="wt-row" data-row="4"><span class="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M21 9H3"></path><path d="M21 15H3"></path></svg></span><span class="min-w-0 flex-1 leading-tight"><span class="block text-[13px] font-medium">Deck</span><span class="block truncate text-[11px] text-muted-foreground">400 sq ft · wood</span></span><span class="font-display text-[15px] font-semibold tnum">$140</span></div>
+                </section>
+
+                <!-- 4. The customer -->
+                <section class="wt-screen wt-cust px-4 pt-2">
+                  <p class="font-display text-lg font-semibold">Who's it for?</p>
+                  <div class="mt-2 flex items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2">
+                    <span class="grid h-6 w-9 place-items-center rounded bg-tile text-clean-50"><!--@logo:14--></span>
+                    <span class="leading-tight"><span class="block text-[12px] font-medium">QuoteTruck</span><span class="block text-[11px] text-muted-foreground">Your business, saved on this device</span></span>
+                  </div>
+                  <div class="mt-2 space-y-1.5">
+                    <div><p class="text-[11px] text-muted-foreground">Name</p><div class="wt-field mt-0.5" data-field="name" data-tap="name"><span data-type="name" data-full="Jane Doe">Jane Doe</span></div></div>
+                    <div><p class="text-[11px] text-muted-foreground">Phone or email</p><div class="wt-field mt-0.5" data-field="phone" data-tap="phone"><span data-type="phone" data-full="(512) 555-0148">(512) 555-0148</span></div></div>
+                    <div><p class="text-[11px] text-muted-foreground">Job address</p><div class="wt-field mt-0.5" data-field="address" data-tap="address"><span data-type="address" data-full="18 Oak Lane">18 Oak Lane</span></div></div>
+                    <div class="wt-fee relative h-5 text-[12px]">
+                      <span data-tap="fee" class="wt-fee-add absolute inset-y-0 left-0 inline-flex items-center gap-1 font-medium text-go"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg> Add travel fee</span>
+                      <span class="wt-fee-on absolute inset-0 flex items-center gap-1.5"><span class="text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></span><span class="font-medium">Travel fee</span><span class="font-semibold tnum">$25</span></span>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 5. Review: every detail as text -->
+                <section class="wt-screen wt-review space-y-2 px-4 pt-2">
+                  <p class="font-display text-lg font-semibold">Check it over</p>
+                  <div class="rounded-lg border border-border bg-card">
+                    <div class="flex items-center justify-between border-b border-border px-3 py-1.5 text-[11px] text-muted-foreground"><span>Customer</span><span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg>Edit</span></div>
+                    <div class="px-3 py-1.5 text-[12px]"><p class="font-medium">Jane Doe</p><p class="text-[11px] text-muted-foreground">(512) 555-0148 · 18 Oak Lane</p></div>
+                  </div>
+                  <div class="rounded-lg border border-border bg-card">
+                    <div class="flex items-center justify-between border-b border-border px-3 py-1.5 text-[11px] text-muted-foreground"><span>Jobs</span><span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg>Edit</span></div>
+                    <div class="px-3 py-1.5 text-[12px]"><p class="flex justify-between"><span>Driveway</span><span class="tnum">$314</span></p><p class="flex justify-between"><span>House wash</span><span class="tnum">$390</span></p><p class="flex justify-between"><span>Sidewalk</span><span class="tnum">$30</span></p><p class="flex justify-between"><span>Deck</span><span class="tnum">$140</span></p><p class="flex justify-between text-muted-foreground"><span>Travel fee</span><span class="tnum">+$25</span></p></div>
+                  </div>
+                </section>
+
+                <!-- 6. Send: the ways to send, with the PDF under them -->
+                <section class="wt-screen wt-send px-4 pt-2">
+                  <p class="font-display text-lg font-semibold">Ready to send</p>
+                  <div class="mt-2 grid grid-cols-2 gap-1.5"><span class="wt-way flex items-center gap-2 rounded-lg border border-border bg-card px-2 py-1.5" data-tap="text"><span class="grid size-7 shrink-0 place-items-center rounded-md bg-tile text-tile-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg></span><span class="text-[12px] font-medium">Text</span></span><span class="wt-way flex items-center gap-2 rounded-lg border border-border bg-card px-2 py-1.5"><span class="grid size-7 shrink-0 place-items-center rounded-md bg-tile text-tile-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg></span><span class="text-[12px] font-medium">Email</span></span><span class="wt-way flex items-center gap-2 rounded-lg border border-border bg-card px-2 py-1.5"><span class="grid size-7 shrink-0 place-items-center rounded-md bg-tile text-tile-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg></span><span class="text-[12px] font-medium">Download PDF</span></span><span class="wt-way flex items-center gap-2 rounded-lg border border-border bg-card px-2 py-1.5"><span class="grid size-7 shrink-0 place-items-center rounded-md bg-tile text-tile-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></span><span class="text-[12px] font-medium">Copy as text</span></span></div>
+                </section>
+
+                <!-- 7. The PDF -->
+                <section class="wt-pdf absolute inset-x-4 top-[142px] bottom-0 rounded-t-md bg-white px-4 pt-3.5 text-[11px] leading-snug text-[#1c1d1a] shadow-[0_-10px_30px_rgb(0_0_0/0.35)]">
+                  <div class="flex items-start justify-between border-b border-black/10 pb-2.5">
+                    <div class="text-[#0f1a2b]"><!--@logo:20--><p class="mt-1.5 text-[12px] font-semibold">QuoteTruck</p></div>
+                    <div class="text-right"><p class="font-display text-[16px] font-bold">Service Quote</p><p class="text-[#66655d]">Q-1001</p></div>
+                  </div>
+                  <p class="pt-2 text-[#66655d]">Prepared for</p><p class="pb-1.5 font-medium">Jane Doe</p>
+                  <div class="border-t border-black/10 pt-1">
+                    <p class="flex justify-between gap-3 py-[3px] "><span>Driveway, 600 sq ft</span><span class="tnum">$314</span></p>
+                    <p class="flex justify-between gap-3 py-[3px] "><span>House wash, 2,000 sq ft</span><span class="tnum">$390</span></p>
+                    <p class="flex justify-between gap-3 py-[3px] "><span>Sidewalk, 150 sq ft</span><span class="tnum">$30</span></p>
+                    <p class="flex justify-between gap-3 py-[3px] "><span>Deck, 400 sq ft</span><span class="tnum">$140</span></p>
+                    <p class="flex justify-between gap-3 py-[3px] text-[#66655d]"><span>Travel fee</span><span class="tnum">$25</span></p>
+                  </div>
+                  <p class="mt-1 flex items-baseline justify-between border-t-2 border-[#1c1d1a] pt-1.5"><span class="font-semibold">Total</span><span class="font-display text-[17px] font-bold">$899</span></p>
+                </section>
+              </div>
+
+              <!-- The total bar, as in the app -->
+              <div class="relative bg-stub text-stub-foreground">
+                <div class="edge-stub"></div>
+                <div class="flex items-center justify-between gap-3 px-4 pt-2.5 pb-3">
+                  <span class="leading-tight"><span class="block text-[11px] text-stub-muted">Quote total</span><span class="font-total block text-[26px] leading-none font-semibold text-stub-total tnum" data-count="total">$899</span></span>
+                  <span class="wt-btn inline-flex h-10 items-stretch overflow-hidden rounded-lg border border-go/60 bg-[#172435] text-[13px] font-semibold text-clean-100" data-tap="pdf"><span class="wt-btn-text grid items-center px-3.5"><span class="wt-btn-next">Customer Details</span><span class="wt-btn-label">Review</span><span class="wt-btn-gen">Generate PDF</span><span class="wt-btn-done">New quote</span></span><span class="flex items-center border-l border-go/35 px-2.5 text-go"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></span>
+                </div>
+              </div>
+
+              <span class="wt-tap"></span>
+            </div>
+            <figcaption aria-hidden="true" class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 rounded-lg sm:grid-cols-4 sm:gap-2 bg-background/90 px-3 py-2 text-[12px] text-muted-foreground ring-1 ring-white/10 sm:text-[13px]">
+              <span class="wt-cap" data-cap="1"><span class="font-mono text-[11px]">01</span> Pick jobs</span>
+              <span class="wt-cap" data-cap="2"><span class="font-mono text-[11px]">02</span> Add customer</span>
+              <span class="wt-cap" data-cap="3"><span class="font-mono text-[11px]">03</span> Check it over</span>
+              <span class="wt-cap is-on" data-cap="4"><span class="font-mono text-[11px]">04</span> Send PDF</span>
+            </figcaption>
+          </figure>
         </div>
-        <button type="button" class="btn btn-secondary" data-open-prices hidden>My prices</button>
-      </div>
+      </section>
 
-      <div id="app">
-        <noscript><p class="layout">The calculator needs JavaScript turned on. The <a href="/pressure-washing-prices/">pricing guide</a> works without it.</p></noscript>
-      </div>
+      <!-- Sections take turns: grid, solid band, grid, band... -->
+      <!-- How it works -->
+      <section aria-labelledby="how-h" class="band border-y border-border">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 id="how-h" class="font-display max-w-lg text-4xl font-bold sm:text-5xl">Quote in four simple steps</h2>
+        <ol class="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+          <li>
+            <p class="font-mono text-base font-medium text-go-text">01</p>
+            <h3 class="mt-1 text-2xl font-semibold">Pick the jobs</h3>
+            <p class="mt-3 text-lg leading-relaxed text-muted-foreground">Pick a job, set the size and condition, and watch the price update as you go.</p>
+          </li>
+          <li>
+            <p class="font-mono text-base font-medium text-go-text">02</p>
+            <h3 class="mt-1 text-2xl font-semibold">Add the customer</h3>
+            <p class="mt-3 text-lg leading-relaxed text-muted-foreground">Name, number and address. You enter your own business details once.</p>
+          </li>
+          <li>
+            <p class="font-mono text-base font-medium text-go-text">03</p>
+            <h3 class="mt-1 text-2xl font-semibold">Check it over</h3>
+            <p class="mt-3 text-lg leading-relaxed text-muted-foreground">Every job, price and detail on one page. Tap Edit to fix anything.</p>
+          </li>
+          <li>
+            <p class="font-mono text-base font-medium text-go-text">04</p>
+            <h3 class="mt-1 text-2xl font-semibold">Send the PDF</h3>
+            <p class="mt-3 text-lg leading-relaxed text-muted-foreground">Text or email it from your phone, or download it on your computer.</p>
+          </li>
+        </ol>
+        </div>
+      </section>
 
-      <div class="home-more">
-        <section aria-labelledby="how-h">
-          <h2 id="how-h">How it works</h2>
-          <ol class="steps">
-            <li>
-              <h3>Add the jobs</h3>
-              <p>Pick a driveway, house wash, roof or anything else, enter the size and how dirty it is.</p>
-            </li>
-            <li>
-              <h3>Check the price</h3>
-              <p>Every line is priced as you type, including add-ons, second stories and your minimum charge.</p>
-            </li>
-            <li>
-              <h3>Send the quote</h3>
-              <p>Make a PDF with your logo and the customer's details, then download it, share it or copy it into a text.</p>
-            </li>
-          </ol>
-        </section>
+      <!-- The quote the customer gets -->
+      <section aria-labelledby="pdf-h">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
+          <div>
+            <h2 id="pdf-h" class="font-display text-4xl font-bold sm:text-5xl">The quote your customer gets</h2>
+            <p class="mt-4 max-w-md text-lg text-muted-foreground">A clean one-page PDF with your name on top, not ours.</p>
+            <ul class="mt-8 space-y-4 text-lg">
+              <li class="flex gap-3"><span class="mt-3 h-0.5 w-4 shrink-0 bg-go" aria-hidden="true"></span><span>Your logo, phone and email at the top</span></li>
+              <li class="flex gap-3"><span class="mt-3 h-0.5 w-4 shrink-0 bg-go" aria-hidden="true"></span><span>Every job on its own line, with the size and condition</span></li>
+              <li class="flex gap-3"><span class="mt-3 h-0.5 w-4 shrink-0 bg-go" aria-hidden="true"></span><span>Your terms, a valid-until date and a line to sign</span></li>
+            </ul>
+            <a href="/pressure-washing-quote-template/" class="mt-8 inline-block font-medium text-go-text underline underline-offset-4">See the full quote template</a>
+          </div>
 
-        <section aria-labelledby="where-h" class="prose" style="max-width: 760px">
-          <h2 id="where-h">Where the starting prices come from</h2>
-          <p>
-            The default rates, such as {{rate:driveway}} for a driveway and {{rate:house-vinyl}} of living area for a vinyl house wash,
-            come from published owner price guides and real invoice data from 2025 and 2026. They sit in the middle of what
-            owners charge across the US, so treat them as a starting point. Tap <strong>My prices</strong> to set your own rates;
-            they're saved on your phone or computer for next time.
-          </p>
-          <p><a href="/pressure-washing-prices/">See the full price guide and how each price is worked out</a>.</p>
-        </section>
+          <figure role="img" aria-label="A sample quote from QuoteTruck for Jane Doe, totaling $759" class="mx-auto w-full max-w-md">
+            <div aria-hidden="true" class="light rotate-[1.2deg] rounded-md bg-white p-6 text-[12px] leading-snug text-grime-900 shadow-[0_2px_4px_rgb(28_29_26/0.06),0_24px_48px_rgb(28_29_26/0.14)] sm:p-8">
+              <div class="flex items-start justify-between gap-4 border-b border-border pb-4">
+                <div>
+                  <span class="mb-2 block text-[#0f1a2b]"><!--@logo:32--></span>
+                  <p class="text-[14px] font-semibold">QuoteTruck</p>
+                  <p class="text-[11px] text-grime-500">(555) 214-0187 · quotetruck.pages.dev</p>
+                </div>
+                <div class="text-right text-[11px]">
+                  <p class="font-display text-2xl font-bold">Service Quote</p>
+                  <p class="font-mono">Q-1001</p>
+                  <p class="text-grime-500">Valid until January 17, 2027</p>
+                </div>
+              </div>
+              <div class="border-b border-border py-3"><p class="text-[11px] text-grime-500">Prepared for</p><p class="font-medium">Jane Doe</p></div>
+              <ul class="divide-y divide-border tnum">
+                <li class="flex justify-between py-2"><span>Driveway<span class="block text-[11px] text-grime-500">600 sq ft · Heavy condition</span></span><span>$234</span></li>
+                <li class="flex justify-between py-1.5 pl-4 text-grime-500"><span>Oil stain treatment × 2</span><span>$80</span></li>
+                <li class="flex justify-between py-2"><span>House wash (vinyl siding)<span class="block text-[11px] text-grime-500">2,000 sq ft · 2 stories</span></span><span>$390</span></li>
+                <li class="flex justify-between py-2"><span>Sidewalk / walkway<span class="block text-[11px] text-grime-500">150 sq ft</span></span><span>$30</span></li>
+              </ul>
+              <div class="ml-auto max-w-56 border-t-2 border-grime-900 pt-2 tnum">
+                <p class="flex justify-between py-0.5"><span>Subtotal</span><span>$734</span></p>
+                <p class="flex justify-between py-0.5"><span>Travel fee</span><span>+$25</span></p>
+                <p class="mt-1 flex items-baseline justify-between"><span class="font-semibold">Total</span><span class="font-display text-2xl font-bold">$759</span></p>
+              </div>
+              <p class="mt-6 flex gap-6 text-[11px] text-grime-500"><span class="flex-1 border-t border-grime-500 pt-1">Accepted by</span><span class="w-24 border-t border-grime-500 pt-1">Date</span></p>
+            </div>
+          </figure>
+        </div>
+      </section>
 
-        <section aria-labelledby="guides-h">
-          <h2 id="guides-h">Pricing guides</h2>
-          <ul class="guide-links">
-            <li><a href="/pressure-washing-prices/">How much to charge for pressure washing</a></li>
-            <li><a href="/driveway-cleaning-price/">How much to charge for a driveway</a></li>
-            <li><a href="/house-washing-price/">How much to charge for a house wash</a></li>
-            <li><a href="/roof-gutter-cleaning-price/">Roof soft wash and gutter prices</a></li>
-            <li><a href="/deck-fence-cleaning-price/">Deck and fence cleaning prices</a></li>
-            <li><a href="/pressure-washing-quote-template/">Pressure washing quote template</a></li>
+      <!-- Prices and privacy -->
+      <section aria-labelledby="prices-h" class="band border-y border-border">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div class="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <h2 id="prices-h" class="font-display text-4xl font-bold sm:text-5xl">Start with typical prices. Make them yours.</h2>
+            <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              It starts at {{rate:driveway}} for a driveway and {{rate:house-vinyl}} of living area for a vinyl house wash, taken from 2025 and 2026 owner price guides and invoices.
+            </p>
+            <p class="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              <strong class="font-semibold text-foreground">My prices</strong> is where you set what you actually charge: the rate for each job, your minimum charge, and how much extra to add for heavy dirt or a second story. It's saved on your phone or computer, so every quote after that uses your prices.
+            </p>
+            <a href="/pressure-washing-prices/" class="mt-6 inline-block font-medium text-go-text underline underline-offset-4">How each price is worked out</a>
+          </div>
+          <dl class="grid content-start gap-px overflow-hidden rounded-xl border border-border bg-border">
+            <div class="bg-card p-6"><dt class="text-lg font-semibold">Free</dt><dd class="mt-1.5 leading-relaxed text-muted-foreground">Free quotes carry a small "Made with {{site}}" line at the bottom.</dd></div>
+            <div class="bg-card p-6"><dt class="text-lg font-semibold">No sign-up</dt><dd class="mt-1.5 leading-relaxed text-muted-foreground">Open it and start quoting. There's no account to make.</dd></div>
+            <div class="bg-card p-6"><dt class="text-lg font-semibold">Stays on your device</dt><dd class="mt-1.5 leading-relaxed text-muted-foreground">Your prices and customers are saved in your browser, on your phone or computer. Nothing is sent to us.</dd></div>
+          </dl>
+        </div>
+        </div>
+      </section>
+
+      <!-- Guides -->
+      <section aria-labelledby="guides-h">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <h2 id="guides-h" class="font-display text-4xl font-bold sm:text-5xl">Pricing guides</h2>
+          <ul class="mt-8 grid border-t border-border sm:grid-cols-2 sm:gap-x-10 sm:border-t-0">
+            <li class="border-b border-border"><a href="/pressure-washing-prices/" class="group flex items-center justify-between gap-3 py-4 text-lg font-medium transition-colors hover:text-go-text">Pressure washing pricing guide<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-go transition-transform group-hover:translate-x-0.5"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+            <li class="border-b border-border"><a href="/driveway-cleaning-price/" class="group flex items-center justify-between gap-3 py-4 text-lg font-medium transition-colors hover:text-go-text">How much to charge for a driveway<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-go transition-transform group-hover:translate-x-0.5"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+            <li class="border-b border-border"><a href="/house-washing-price/" class="group flex items-center justify-between gap-3 py-4 text-lg font-medium transition-colors hover:text-go-text">How much to charge for a house wash<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-go transition-transform group-hover:translate-x-0.5"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+            <li class="border-b border-border"><a href="/roof-gutter-cleaning-price/" class="group flex items-center justify-between gap-3 py-4 text-lg font-medium transition-colors hover:text-go-text">Roof soft wash and gutter prices<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-go transition-transform group-hover:translate-x-0.5"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+            <li class="border-b border-border"><a href="/deck-fence-cleaning-price/" class="group flex items-center justify-between gap-3 py-4 text-lg font-medium transition-colors hover:text-go-text">Deck and fence cleaning prices<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-go transition-transform group-hover:translate-x-0.5"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+            <li class="border-b border-border"><a href="/pressure-washing-quote-template/" class="group flex items-center justify-between gap-3 py-4 text-lg font-medium transition-colors hover:text-go-text">Pressure washing quote template<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-go transition-transform group-hover:translate-x-0.5"><path d="m9 18 6-6-6-6"></path></svg></a></li>
           </ul>
-        </section>
+        </div>
+      </section>
 
-        <section aria-labelledby="faq-h">
-          <h2 id="faq-h">Questions</h2>
-          <div class="faq">
-            <details>
-              <summary>Is it really free?</summary>
-              <p>Yes. The calculator and PDF quotes are free with no sign-up. Free quotes carry a small "Made with {{site}}" line at the bottom.</p>
+      <!-- FAQ -->
+      <section aria-labelledby="faq-h" class="band border-y border-border">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.6fr]">
+          <h2 id="faq-h" class="font-display text-4xl font-bold sm:text-5xl">Questions</h2>
+          <div class="divide-y divide-border border-y border-border">
+            <details class="group py-1">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium [&::-webkit-details-marker]:hidden">Is it really free? <span aria-hidden="true" class="text-2xl text-muted-foreground transition-transform group-open:rotate-45">+</span></summary>
+              <p class="max-w-prose pb-6 text-lg leading-relaxed text-muted-foreground">Yes. The calculator and PDF quotes are free with no sign-up. Free quotes carry a small "Made with {{site}}" line at the bottom.</p>
             </details>
-            <details>
-              <summary>Where are my prices and customer details stored?</summary>
-              <p>Only in your browser, on your own phone or computer. Nothing is sent to us. If you clear your browser data, they're gone, so keep a copy of quotes you send.</p>
+            <details class="group py-1">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium [&::-webkit-details-marker]:hidden">Where are my prices and customer details stored? <span aria-hidden="true" class="text-2xl text-muted-foreground transition-transform group-open:rotate-45">+</span></summary>
+              <p class="max-w-prose pb-6 text-lg leading-relaxed text-muted-foreground">Only in your browser, on your own phone or computer. Nothing is sent to us. If you clear your browser data, they're gone, so keep a copy of quotes you send.</p>
             </details>
-            <details>
-              <summary>Can I change the prices?</summary>
-              <p>Yes. Tap <strong>My prices</strong> to set your own rate for every job and add-on, your minimum charge, travel fee and surcharges.</p>
+            <details class="group py-1">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium [&::-webkit-details-marker]:hidden">Can I change the prices? <span aria-hidden="true" class="text-2xl text-muted-foreground transition-transform group-open:rotate-45">+</span></summary>
+              <p class="max-w-prose pb-6 text-lg leading-relaxed text-muted-foreground">Yes. Tap My prices to set your own rate for every job and add-on, your minimum charge, travel fee and surcharges.</p>
             </details>
-            <details>
-              <summary>Does it work on my phone?</summary>
-              <p>It's built for phones first, so you can quote from the truck. On a phone, Share sends the PDF straight to a text or email.</p>
+            <details class="group py-1">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium [&::-webkit-details-marker]:hidden">Does it work on a phone and a computer? <span aria-hidden="true" class="text-2xl text-muted-foreground transition-transform group-open:rotate-45">+</span></summary>
+              <p class="max-w-prose pb-6 text-lg leading-relaxed text-muted-foreground">Yes. It runs in any web browser, with nothing to install. On a phone, Share sends the PDF straight to a text or email. On a computer, you get the full breakdown beside the jobs, and Download saves the PDF to attach to an email.</p>
             </details>
-            <details>
-              <summary>How is a house wash measured?</summary>
-              <p>By the home's living area in square feet, the number on the listing or tax record, with a surcharge for second and third stories.</p>
+            <details class="group py-1">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium [&::-webkit-details-marker]:hidden">How is a house wash measured? <span aria-hidden="true" class="text-2xl text-muted-foreground transition-transform group-open:rotate-45">+</span></summary>
+              <p class="max-w-prose pb-6 text-lg leading-relaxed text-muted-foreground">By the home's living area in square feet, the number on the listing or tax record, with a surcharge for second and third stories.</p>
             </details>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
 
-    <!--@footer-->
-    <script type="module" src="/src/main.js"></script>
+    <!--@footer:landing-->
   </body>
 </html>

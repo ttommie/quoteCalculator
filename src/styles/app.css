@@ -1,0 +1,531 @@
+/*
+ * QuoteTruck styles. The site has one look, Blueprint (dark navy drafting
+ * paper), set on <html> as "dark theme-blueprint" by build/site-plugin.js.
+ * The :root and .dark values below are the base it re-tints.
+ *
+ * Base: "Clean pass".
+ * World: dirty concrete with one bright stripe where the surface cleaner went.
+ * Neutrals are concrete greys (grime -> clean). One accent: the green 25° nozzle
+ * tip owners use on concrete. Loud moments live in the slab (hero, total bar);
+ * everything else stays quiet.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Fonts, served from public/fonts at fixed addresses so the page head can
+ * start loading Archivo before anything is drawn (build/site-plugin.js).
+ * "fallback" waits up to 0.1s for the font instead of drawing a stand-in
+ * first, so text doesn't flicker on every page change.
+ */
+@font-face {
+  font-family: 'Archivo Variable'; font-style: normal; font-display: fallback;
+  font-weight: 100 900; font-stretch: 62% 125%;
+  src: url(/fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo Variable'; font-style: normal; font-display: fallback;
+  font-weight: 100 900; font-stretch: 62% 125%;
+  src: url(/fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono'; font-style: normal; font-display: fallback; font-weight: 500;
+  src: url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono'; font-style: normal; font-display: fallback; font-weight: 600;
+  src: url(/fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Concrete ramp, from fresh-cleaned to years of grime. */
+  --clean-0: #ffffff;
+  --clean-50: #f3f2ed;
+  --clean-100: #e8e6df;
+  --clean-200: #d9d6cc;
+  --clean-300: #bdb9ad;
+  --grime-500: #66655d;
+  --grime-600: #4a4a43;
+  --grime-700: #3a3b35;
+  --grime-800: #2b2c27;
+  --grime-900: #1c1d1a;
+
+  /* The one accent: green nozzle tip. */
+  --go: #22a85f;
+  --go-hover: #1d9554;
+  --go-ink: #072a14;     /* text on the green */
+
+  --slab: var(--grime-900); /* always-dark concrete: header band, footer, call to action */
+  --stamp: #c8402b;         /* stamp ink, used by .stamp */
+
+  /* The total bar ("stub"): a dark slab. */
+  --stub: var(--slab);
+  --stub-foreground: var(--clean-50);
+  --stub-muted: var(--clean-300);
+  --stub-total: var(--clean-50);
+  --stub-cta: var(--go);
+  --stub-cta-foreground: var(--go-ink);
+  --total: currentColor;
+}
+
+/*
+ * Light theme. `.light` also resets an element inside the dark theme back to
+ * light, for things that are paper in real life (the quote preview).
+ */
+:root,
+.light {
+  color-scheme: light;
+  --go-text: #11703d;    /* green used as text on light surfaces */
+  --tile: var(--clean-100);           /* icon boxes */
+  --tile-foreground: var(--grime-700);
+  --selected: var(--grime-900);       /* the chosen option in a picker */
+  --selected-border: var(--selected);
+  --track: var(--clean-100);          /* the recessed strip a picker's choices sit in */
+  --track-border: var(--border);
+  --jobcard: var(--card);
+  --selected-foreground: var(--clean-50);
+
+  /* shadcn roles */
+  --background: var(--clean-50);
+  --foreground: var(--grime-900);
+  --card: var(--clean-0);
+  --card-foreground: var(--grime-900);
+  --popover: var(--clean-0);
+  --popover-foreground: var(--grime-900);
+  --primary: var(--grime-900);
+  --primary-foreground: var(--clean-50);
+  --secondary: var(--clean-100);
+  --secondary-foreground: var(--grime-900);
+  --muted: var(--clean-100);
+  --muted-foreground: var(--grime-500);
+  --accent: var(--clean-100);
+  --accent-foreground: var(--grime-900);
+  --destructive: #b4321f;
+  --border: rgb(28 29 26 / 0.1);
+  --input: rgb(28 29 26 / 0.18);
+  --ring: var(--go);
+  --radius: 0.625rem;
+}
+
+/* Dark base: wet concrete at dusk (Blueprint re-tints it). */
+.dark {
+  color-scheme: dark;
+  --go-text: #4cd38a;
+  --tile: var(--grime-800);
+  --tile-foreground: var(--clean-200);
+  --selected: var(--clean-50);
+  --selected-foreground: var(--grime-900);
+  --slab: #0c0d0b;
+
+  --background: #141512;
+  --foreground: var(--clean-50);
+  --card: #1f201c;
+  --card-foreground: var(--clean-50);
+  --popover: #1f201c;
+  --popover-foreground: var(--clean-50);
+  --primary: var(--clean-50);
+  --primary-foreground: var(--grime-900);
+  --secondary: var(--grime-800);
+  --secondary-foreground: var(--clean-50);
+  --muted: var(--grime-800);
+  --muted-foreground: #a8a598;
+  --accent: var(--grime-800);
+  --accent-foreground: var(--clean-50);
+  --destructive: #e2563f;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.16);
+}
+
+/*
+ * Blueprint (the site's look): the site plan you price from. Navy drafting paper,
+ * chalk-white lines and a ruler for every edge. Re-tints the ramp to navy.
+ */
+.theme-blueprint {
+  --clean-0: #ffffff;
+  --clean-50: #e8eef7;
+  --clean-100: #d5e0ef;
+  --clean-200: #b9cbe3;
+  --clean-300: #8fa8c9;
+  --grime-500: #5a7395;
+  --grime-600: #3e5577;
+  --grime-700: #2b3f5e;
+  --grime-800: #1c2d47;
+  --grime-900: #0f1a2b;
+
+  --go: #8cc4ff;
+  --go-hover: #a9d3ff;
+  --go-ink: #04203d;
+  --go-text: #8cc4ff;
+
+  --tile: var(--grime-800);
+  --tile-foreground: var(--clean-100);
+  --selected: #1b2c49;                /* the chosen option: dark navy with a white edge */
+  --selected-border: var(--clean-50);
+  --track: #08101c;                   /* pickers: a dark strip, the chosen one fills light blue */
+  --track-border: rgb(190 215 255 / 0.1);
+  --jobcard: var(--grime-900);        /* job cards sit a step darker than other cards */
+  --selected-foreground: var(--clean-50);
+  --slab: #02050a;
+
+  --stub: #02050a;
+  --stub-foreground: var(--clean-50);
+  --stub-muted: #9fb3cf;
+  --stub-total: var(--clean-50);
+  --stub-cta: var(--go);
+  --stub-cta-foreground: var(--go-ink);
+  --total: var(--clean-50);
+
+  --background: #040910;
+  --foreground: var(--clean-50);
+  --card: #16243a;
+  --card-foreground: var(--clean-50);
+  --popover: #16243a;
+  --popover-foreground: var(--clean-50);
+  --primary: var(--clean-50);
+  --primary-foreground: var(--grime-900);
+  --secondary: var(--grime-800);
+  --secondary-foreground: var(--clean-50);
+  --muted: var(--grime-800);
+  --muted-foreground: #9fb3cf;
+  --accent: var(--grime-800);
+  --accent-foreground: var(--clean-50);
+  --border: rgb(190 215 255 / 0.12);
+  --input: rgb(190 215 255 / 0.3);
+  /* Option buttons and secondary buttons sit a clear step above the navy cards. */
+  /* Options: unchosen ones are a lighter navy chip; the chosen one goes darker with a white edge. */
+  --option: #2a4068;
+  --option-border: rgb(190 215 255 / 0.34);
+  --option-foreground: var(--clean-50);
+  --secondary: #20365a;
+}
+
+@theme inline {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-clean-0: var(--clean-0);
+  --color-clean-50: var(--clean-50);
+  --color-clean-100: var(--clean-100);
+  --color-clean-200: var(--clean-200);
+  --color-clean-300: var(--clean-300);
+  --color-grime-500: var(--grime-500);
+  --color-grime-600: var(--grime-600);
+  --color-grime-700: var(--grime-700);
+  --color-grime-800: var(--grime-800);
+  --color-grime-900: var(--grime-900);
+  --color-go: var(--go);
+  --color-go-hover: var(--go-hover);
+  --color-go-ink: var(--go-ink);
+  --color-go-text: var(--go-text);
+  --color-tile: var(--tile);
+  --color-tile-foreground: var(--tile-foreground);
+  --color-selected: var(--selected);
+  --color-selected-foreground: var(--selected-foreground);
+  --color-selected-border: var(--selected-border);
+  --color-track: var(--track);
+  --color-track-border: var(--track-border);
+  --color-jobcard: var(--jobcard);
+  --color-slab: var(--slab);
+  --color-stamp: var(--stamp);
+  --color-stub: var(--stub);
+  --color-stub-foreground: var(--stub-foreground);
+  --color-stub-muted: var(--stub-muted);
+  --color-stub-total: var(--stub-total);
+  --color-stub-cta: var(--stub-cta);
+  --color-stub-cta-foreground: var(--stub-cta-foreground);
+  --color-total: var(--total);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--go);
+    outline-offset: 2px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer utilities {
+  /* Narrow, punchy headings: same family, compressed width. */
+  .font-display {
+    font-family: var(--font-sans);
+    font-stretch: 78%;
+    letter-spacing: -0.015em;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Fine speckle for dirty concrete (a pattern of dots, not a color wash). */
+.grime-speckle {
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.07) 0 0.6px, transparent 1px),
+    radial-gradient(circle, rgb(0 0 0 / 0.35) 0 0.7px, transparent 1.2px);
+  background-size: 5px 5px, 7px 7px;
+  background-position: 0 0, 2px 3px;
+}
+
+/*
+ * Signature edges. Concrete: the clean stripe (light concrete, green line).
+ * Unlayered on purpose, so the theme versions beat Tailwind utilities.
+ */
+.edge,
+.edge-stub {
+  height: 4px;
+  background: var(--clean-200);
+  box-shadow: inset 0 -1.5px 0 var(--go);
+}
+
+/* The total: condensed figures (Blueprint switches them to mono below). */
+.font-total {
+  font-family: var(--font-sans);
+  font-stretch: 78%;
+  letter-spacing: -0.015em;
+}
+/*
+ * Blueprint: plain drafting paper. Every page has the same grid from top to
+ * bottom (fine 24px lines plus a stronger line every 120px), and
+ * their stripes (under the header, on the answer and call-to-action boxes)
+ * are left out.
+ */
+.theme-blueprint body {
+  background-image:
+    linear-gradient(rgb(190 215 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(190 215 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(rgb(190 215 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(190 215 255 / 0.035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+.theme-blueprint .edge { display: none; }
+.theme-blueprint .answer::before,
+.theme-blueprint .cta::before { content: none; }
+.theme-blueprint .edge-stub {
+  height: 1px;
+  background: var(--input);
+  box-shadow: none;
+}
+.theme-blueprint .font-total {
+  font-family: var(--font-mono);
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+.theme-blueprint .track-fill {
+  background: var(--go);
+  box-shadow: none;
+}
+
+/* Blueprint: cards and buttons float on the near-black paper. A faint top
+   highlight plus a soft dark shadow gives each one its own depth. */
+.theme-blueprint .bg-card,
+.theme-blueprint .answer,
+.theme-blueprint .math,
+.theme-blueprint .table-wrap,
+.theme-blueprint .related {
+  box-shadow: inset 0 1px 0 rgb(190 215 255 / 0.06), 0 10px 28px -6px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.45);
+}
+.theme-blueprint .bg-secondary,
+.theme-blueprint .bg-go,
+.theme-blueprint .bg-stub-cta {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 4px 10px -2px rgb(0 0 0 / 0.6);
+}
+
+/* Blueprint home page: the full-width band stays close to the page colour, with no card shadow. */
+.theme-blueprint .band {
+  background-color: #08111d;
+  box-shadow: none;
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Home page walkthrough (index.html #walkthrough, played by src/landing.js).
+ * data-s on the figure is the scene: 0 pick a job, 1 set it up, 2 the list
+ * fills in, 3 press Generate PDF, 4 the PDF. Markup rests on 4, the finished
+ * quote, so it reads the same with no script or with reduced motion.
+ * ------------------------------------------------------------------------- */
+.wt { --wt-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+/* New quote clears only the screen inside the window. */
+.wt-body { transition: opacity 400ms var(--wt-ease); }
+.wt.is-fading .wt-body { opacity: 0; }
+.wt.is-resetting .wt-body * { transition: none !important; }
+
+.wt-screen {
+  position: absolute; inset: 0;
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity 320ms var(--wt-ease), transform 320ms var(--wt-ease);
+}
+.wt[data-s="0"] .wt-pick,
+.wt[data-s="1"] .wt-edit,
+.wt[data-s="2"] .wt-list,
+.wt[data-s="3"] .wt-cust,
+.wt[data-s="4"] .wt-review,
+.wt[data-s="5"] .wt-send { opacity: 1; transform: none; }
+.wt-fee > span { transition: opacity 200ms; }
+.wt-fee:not(.has-fee) .wt-fee-on, .wt-fee.has-fee .wt-fee-add { opacity: 0; }
+.wt-way { transition: border-color 200ms, background-color 200ms; }
+.wt-way.is-on { border-color: color-mix(in srgb, var(--go) 60%, transparent); background: #172435; }
+
+.wt-tile {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--border); background: var(--card);
+  border-radius: 10px; padding: 14px 12px;
+  transition: background-color 200ms, border-color 200ms, color 200ms;
+}
+.wt-track {
+  background: var(--track); border: 1px solid var(--track-border);
+  border-radius: 10px; padding: 3px;
+}
+.wt-chip {
+  display: block; text-align: center; line-height: 1.2;
+  background: transparent; color: var(--clean-200);
+  border-radius: 7px; padding: 7px 4px; font-size: 12px;
+  transition: background-color 200ms, color 200ms;
+}
+.wt-chip.is-on { background: var(--go); color: var(--go-ink); }
+.wt-tile.is-on {
+  background: var(--selected); border-color: var(--selected-border); color: var(--selected-foreground);
+  box-shadow: 0 0 0 1px var(--selected-border);
+}
+.wt-tile.is-on > span:first-child { background: transparent; color: inherit; }
+.wt-size, .wt-qty { transition: opacity 200ms; }
+.wt-edit:not(.has-size) .wt-size, .wt-edit:not(.has-addon) .wt-qty { opacity: 0; }
+
+.wt-field {
+  display: flex; align-items: center; height: 32px; padding: 0 10px;
+  border: 1px solid var(--input); border-radius: 8px; background: var(--card);
+  font-size: 12px; transition: border-color 200ms, box-shadow 200ms;
+}
+.wt-field.is-on { border-color: var(--go); box-shadow: 0 0 0 2px color-mix(in srgb, var(--go) 25%, transparent); }
+.wt-field.is-on::after {
+  content: ""; width: 1px; height: 14px; margin-left: 1px;
+  background: var(--foreground); animation: wt-blink 1s steps(1) infinite;
+}
+@keyframes wt-blink { 50% { opacity: 0; } }
+
+.wt-row {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--border); background: var(--card);
+  border-radius: 10px; padding: 7px 10px;
+  transition: opacity 300ms var(--wt-ease), transform 300ms var(--wt-ease);
+}
+.wt.is-playing .wt-row:not(.is-in) { opacity: 0; transform: translateY(6px); }
+
+.wt-pdf {
+  transform: translateY(105%);
+  transition: transform 560ms var(--wt-ease);
+}
+.wt[data-s="5"] .wt-pdf { transform: none; }
+
+.wt-btn { transition: transform 120ms, filter 120ms; }
+.wt-btn-text > span { grid-area: 1 / 1; text-align: center; transition: opacity 200ms; }
+/* Customer Details on the jobs, Review on the customer, Send to Jane at the end, as in the app. */
+/* One label per step: Customer Details, Review, Generate PDF, then New quote. */
+.wt-btn-text > span { opacity: 0; }
+.wt:is([data-s="0"], [data-s="1"], [data-s="2"]) .wt-btn-next,
+.wt[data-s="3"] .wt-btn-label,
+.wt[data-s="4"] .wt-btn-gen,
+.wt[data-s="5"] .wt-btn-done { opacity: 1; }
+.wt-btn.is-press { transform: scale(0.95); filter: brightness(0.9); }
+
+/* Step bars: the current step is bright, finished ones dimmer, the rest dark. */
+.wt-seg { background: var(--grime-800); transition: background-color 300ms; }
+/* Scenes 0-2 are the Jobs step, 3 is Customer, 4 is Send. */
+/* The current step is bright, the ones before it dimmer. */
+.wt:is([data-s="0"], [data-s="1"], [data-s="2"]) [data-step="1"] .wt-seg,
+.wt[data-s="3"] [data-step="2"] .wt-seg,
+.wt[data-s="4"] [data-step="3"] .wt-seg,
+.wt[data-s="5"] [data-step="4"] .wt-seg { background: var(--go); }
+.wt:is([data-s="3"], [data-s="4"], [data-s="5"]) [data-step="1"] .wt-seg,
+.wt:is([data-s="4"], [data-s="5"]) [data-step="2"] .wt-seg,
+.wt[data-s="5"] [data-step="3"] .wt-seg { background: color-mix(in srgb, var(--go) 45%, transparent); }
+.wt-step { transition: color 200ms; }
+.wt:is([data-s="0"], [data-s="1"], [data-s="2"]) .wt-step[data-step="1"],
+.wt[data-s="3"] .wt-step[data-step="2"],
+.wt[data-s="4"] .wt-step[data-step="3"],
+.wt[data-s="5"] .wt-step[data-step="4"] { color: var(--foreground); font-weight: 600; }
+
+/* The finger: a soft dot that glides to what gets tapped next. */
+.wt-tap {
+  position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+  border-radius: 999px; pointer-events: none;
+  background: rgb(255 255 255 / 0.28); box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.65), 0 4px 12px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  transition: translate 520ms var(--wt-ease), opacity 200ms;
+}
+.wt-tap.is-on { opacity: 1; }
+.wt-tap.is-press { animation: wt-press 320ms var(--wt-ease); }
+@keyframes wt-press { 40% { scale: 0.72; } }
+.light .wt-tap { background: rgb(28 29 26 / 0.18); box-shadow: 0 0 0 1.5px rgb(28 29 26 / 0.55), 0 4px 12px rgb(0 0 0 / 0.15); }
+
+.wt-cap { transition: color 200ms; }
+.wt-cap > span { margin-right: 4px; }
+.wt-cap.is-on { color: var(--foreground); }
+.wt-cap.is-on > span { color: var(--go-text, var(--go)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wt *, .wt-window { transition: none !important; animation: none !important; }
+}
+
+/* ---------------------------------------------------------------------------
+ * Moving between pages: the nav bar stays put and the page content fades in,
+ * rising a little. The same on every page and in every browser.
+ * ------------------------------------------------------------------------- */
+/* Always keep room for the scrollbar, so a short page (like the quote builder
+   while it starts) is as wide as a long one and the nav bar doesn't shift. */
+html { scrollbar-gutter: stable; }
+main { animation: page-in 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+}

@@ -7,13 +7,14 @@ export function quoteToText(doc) {
   const out = [];
 
   const from = doc.business.name ? ` from ${doc.business.name}` : '';
-  out.push(`Quote ${doc.number}${from}`.trim());
+  out.push(`Service Quote ${doc.number}${from}`.trim());
   if (doc.customer.name) out.push(`For: ${doc.customer.name}${doc.customer.address ? `, ${doc.customer.address.replace(/\s*\n\s*/g, ', ')}` : ''}`);
   out.push('');
 
   for (const l of doc.lines) {
     if (l.sub) out.push(`  + ${l.label}: ${m(l.amount)}`);
-    else out.push(`${l.label}${l.detail ? ` (${l.detail})` : ''}: ${m(l.amount)}`);
+    // The size after a comma, not in brackets: some job names already have them.
+    else out.push(`${l.label}${l.detail ? `, ${l.detail}` : ''}: ${m(l.amount)}`);
   }
   for (const a of doc.adjustments) {
     if (a.kind === 'subtotal') out.push('', `Subtotal: ${m(a.amount)}`);
@@ -23,7 +24,7 @@ export function quoteToText(doc) {
   out.push('', `Total: ${m(doc.total)}`);
 
   if (doc.validUntil) out.push(`Valid until ${doc.validUntil}.`);
-  if (doc.notes) out.push('', doc.notes);
+  if (doc.notes) out.push('', `Notes: ${doc.notes}`);
 
   const contact = [doc.business.phone, doc.business.email].filter(Boolean).join(' or ');
   if (contact) out.push('', `Questions? Reach me at ${contact}.`);

@@ -168,7 +168,7 @@ export function buildQuoteDocument({ config, quote, result, business, details })
   };
 }
 
-/** Safe file name, e.g. "Quote-Q-1001-Jane-Smith.pdf". */
+/** Safe file name, e.g. "Quote-Q-1001-Jane-Doe.pdf". */
 export function quoteFileName(doc) {
   const part = (s) => s.normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-');
   return ['Quote', part(doc.number), part(doc.customer.name)].filter(Boolean).join('-').slice(0, 80) + '.pdf';

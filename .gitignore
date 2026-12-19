@@ -8,3 +8,4 @@ dist/
 
 # Test quote PDFs saved by the dev server
 quote-pdf-test/
+design-options/

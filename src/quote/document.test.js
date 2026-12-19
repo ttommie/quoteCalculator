@@ -20,7 +20,7 @@ const quote = {
 };
 const result = calculateQuote(config, quote);
 const business = { businessName: 'Bright Clean Exteriors', ownerName: 'Sam Lee', phone: '(555) 123-4567', email: 'sam@example.com', nextNumber: 1007 };
-const details = { number: 'Q-1007', date: '2026-12-18', validDays: 30, customerName: 'Jane Smith', customerContact: 'jane@example.com', customerAddress: '12 Oak St\nSpringfield', notes: 'Gate code 1234' };
+const details = { number: 'Q-1007', date: '2026-12-18', validDays: 30, customerName: 'Jane Doe', customerContact: 'jane@example.com', customerAddress: '12 Oak St\nSpringfield', notes: 'Gate code 1234' };
 
 describe('dates and numbers', () => {
   it('parses dates as local dates', () => {
@@ -53,7 +53,7 @@ describe('quote document', () => {
   it('has business, customer and dates', () => {
     expect(doc.business.name).toBe('Bright Clean Exteriors');
     expect(doc.business.contactLines).toEqual(['Sam Lee', '(555) 123-4567', 'sam@example.com']);
-    expect(doc.customer).toEqual({ name: 'Jane Smith', contact: 'jane@example.com', address: '12 Oak St\nSpringfield' });
+    expect(doc.customer).toEqual({ name: 'Jane Doe', contact: 'jane@example.com', address: '12 Oak St\nSpringfield' });
     expect(doc.date).toBe('December 18, 2026');
     expect(doc.validUntil).toBe('January 17, 2027');
   });
@@ -96,7 +96,7 @@ describe('quote document', () => {
   });
 
   it('makes a safe file name', () => {
-    expect(quoteFileName(doc)).toBe('Quote-Q-1007-Jane-Smith.pdf');
+    expect(quoteFileName(doc)).toBe('Quote-Q-1007-Jane-Doe.pdf');
     expect(quoteFileName({ number: 'Q/1', customer: { name: 'José <b>' } })).toBe('Quote-Q1-Jose-b.pdf');
   });
 });
@@ -105,12 +105,12 @@ describe('text version', () => {
   it('reads like a text message', () => {
     const doc = buildQuoteDocument({ config, quote, result, business, details });
     expect(quoteToText(doc)).toBe([
-      'Quote Q-1007 from Bright Clean Exteriors',
-      'For: Jane Smith, 12 Oak St, Springfield',
+      'Service Quote Q-1007 from Bright Clean Exteriors',
+      'For: Jane Doe, 12 Oak St, Springfield',
       '',
-      'Driveway (600 sq ft · Heavy condition): $234',
+      'Driveway, 600 sq ft · Heavy condition: $234',
       '  + Oil stain treatment × 2: $80',
-      'House wash (vinyl siding) (2,000 sq ft · 2 stories): $390',
+      'House wash (vinyl siding), 2,000 sq ft · 2 stories: $390',
       'Clean mailbox: $20',
       '',
       'Subtotal: $724',
@@ -120,7 +120,7 @@ describe('text version', () => {
       'Total: $699',
       'Valid until January 17, 2027.',
       '',
-      'Gate code 1234',
+      'Notes: Gate code 1234',
       '',
       'Questions? Reach me at (555) 123-4567 or sam@example.com.',
     ].join('\n'));

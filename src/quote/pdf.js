@@ -10,7 +10,6 @@ const BOTTOM = PAGE.h - 52; // content stops here; footer below
 const INK = [23, 32, 42];
 const MUTED = [93, 102, 114];
 const LINE = [222, 220, 212];
-const ACCENT = [31, 86, 195];
 
 let jsPdfPromise;
 /** Start loading jsPDF early (e.g. when the quote screen opens). */
@@ -26,7 +25,7 @@ export function preloadPdf() {
 export async function createQuotePdf(doc) {
   const JsPDF = await preloadPdf();
   const pdf = new JsPDF({ unit: 'pt', format: 'letter', compress: true });
-  pdf.setProperties({ title: `Quote ${doc.number}`, subject: 'Quote', creator: doc.footer });
+  pdf.setProperties({ title: `Service Quote ${doc.number}`, subject: 'Service Quote', creator: doc.footer });
 
   const money = (n) => `${n < 0 ? '-' : ''}$${Math.abs(n).toLocaleString('en-US')}`;
   const font = (size, style = 'normal', color = INK) => {
@@ -92,8 +91,8 @@ export async function createQuotePdf(doc) {
   }
 
   let rightY = M + 20;
-  font(24, 'bold', ACCENT);
-  pdf.text('QUOTE', PAGE.w - M, rightY, { align: 'right' });
+  font(24, 'bold', INK);
+  pdf.text('SERVICE QUOTE', PAGE.w - M, rightY, { align: 'right' });
   rightY += 10;
   const meta = [['Quote #', doc.number], ['Date', doc.date]];
   if (doc.validUntil) meta.push(['Valid until', doc.validUntil]);
@@ -188,7 +187,7 @@ export async function createQuotePdf(doc) {
   rule(y, M, PAGE.w - M, INK, 1);
   y += 20;
   for (const a of doc.adjustments) {
-    font(10, 'normal', a.kind === 'discount' ? [29, 107, 58] : INK);
+    font(10, 'normal', INK);
     pdf.text(a.label, totX, y);
     pdf.text(a.kind === 'minimum' || a.kind === 'fee' ? `+${money(a.amount)}` : money(a.amount), amountX, y, { align: 'right' });
     y += 18;
@@ -199,7 +198,7 @@ export async function createQuotePdf(doc) {
   }
   font(12, 'bold');
   pdf.text('Total', totX, y + 4);
-  font(20, 'bold', ACCENT);
+  font(20, 'bold', INK);
   pdf.text(money(doc.total), amountX, y + 6, { align: 'right' });
   y += 34;
 

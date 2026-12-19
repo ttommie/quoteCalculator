@@ -1,9 +1,9 @@
 /**
- * POST /api/event  {"action":"download"|"share"|"copy"}
+ * POST /api/event  {"action":"download"|"share"|"copy"|"email"|"text"}
  * Adds one to today's count for that action in the EVENTS store (Cloudflare KV).
  * Stores only "date:action" -> count. Nothing about the user or the quote.
  */
-const ACTIONS = new Set(['download', 'share', 'copy']);
+const ACTIONS = new Set(['download', 'share', 'copy', 'email', 'text']);
 
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get('Origin');

@@ -12,15 +12,9 @@ export default {
   year: 2027,
   /** When the guide content was last reviewed (yyyy-mm-dd). */
   contentUpdated: '2026-12-18',
-  /** Navigation shown in the header, in order. */
-  nav: [
-    { href: '/', label: 'Calculator' },
-    { href: '/pressure-washing-prices/', label: 'Pricing guide' },
-    { href: '/pressure-washing-quote-template/', label: 'Quote template' },
-  ],
   /** Guide links shown in the footer and on the home page. */
   guides: [
-    { href: '/pressure-washing-prices/', label: 'How much to charge for pressure washing' },
+    { href: '/pressure-washing-prices/', label: 'Pressure washing pricing guide' },
     { href: '/driveway-cleaning-price/', label: 'Driveway cleaning prices' },
     { href: '/house-washing-price/', label: 'House washing prices' },
     { href: '/roof-gutter-cleaning-price/', label: 'Roof and gutter cleaning prices' },

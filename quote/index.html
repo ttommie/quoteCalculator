@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pressure Washing Price Calculator &amp; Quote Maker ({{year}}) | {{site}}</title>
+    <meta name="description" content="Price driveways, house washes, roofs, decks and fences in under a minute, then send a professional PDF quote. Free, no sign-up, made for pressure washing owners." />
+    <!--@head:app-->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "{{site}} Pressure Washing Price Calculator",
+        "url": "{{url}}/quote/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Free price calculator and PDF quote maker for pressure washing businesses.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+  </head>
+  <body class="quote-app">
+    <div id="root">
+      <!-- Drawn before the app script loads; React replaces it. Keep in step with App.jsx. -->
+      <header>
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6">
+          <a href="/" class="font-display flex items-center gap-2 text-xl font-bold text-clean-50"><!--@logo:24--><span>QuoteTruck</span></a>
+          <span class="flex items-center gap-1 text-sm">
+            <a href="/" class="inline-flex h-10 items-center rounded-md px-2.5 text-clean-200 sm:px-3">Home</a>
+            <a href="/pressure-washing-prices/" class="hidden rounded-md px-3 py-2 text-clean-200 sm:inline-block">Price guide</a>
+            <a href="/pressure-washing-quote-template/" class="hidden rounded-md px-3 py-2 text-clean-200 sm:inline-block">Quote template</a>
+            <a href="/quote/" class="ml-1 inline-flex h-10 items-center whitespace-nowrap rounded-lg border border-go/60 bg-[#172435] px-3.5 font-semibold text-clean-100 transition-colors hover:border-go/85 hover:bg-[#213247] sm:px-4"><span class="sm:hidden">Quote</span><span class="hidden sm:inline">Start a quote</span></a>
+          </span>
+        </div>
+      </header>
+      <div class="mx-auto max-w-6xl px-4 pt-1 pb-5" aria-hidden="true">
+        <div class="grid grid-cols-3 gap-2 text-sm">
+          <span class="flex flex-col gap-2 pt-1 pb-1 font-semibold"><span class="h-2 rounded-full bg-go"></span><span class="min-h-6">Jobs</span></span>
+          <span class="flex flex-col gap-2 pt-1 pb-1 text-muted-foreground"><span class="h-2 rounded-full bg-grime-800"></span><span class="min-h-6">Customer</span></span>
+          <span class="flex flex-col gap-2 pt-1 pb-1 text-muted-foreground"><span class="h-2 rounded-full bg-grime-800"></span><span class="min-h-6">Send</span></span>
+        </div>
+      </div>
+      <!-- Hidden: the app may open on saved jobs, not this heading, so its own
+           content fades in when it starts instead of this one jumping. -->
+      <main class="invisible mx-auto max-w-6xl px-4">
+        <h1 class="font-display mb-1 text-3xl font-semibold">What are you washing?</h1>
+        <p class="text-muted-foreground">Pricing driveways, house washes, roofs, decks and fences.</p>
+      </main>
+      <noscript>
+        <p style="padding: 24px">The quote maker needs JavaScript turned on. The <a href="/pressure-washing-prices/">pricing guide</a> works without it.</p>
+      </noscript>
+    </div>
+    <script type="module" src="/src/quote-app/main.jsx"></script>
+  </body>
+</html>

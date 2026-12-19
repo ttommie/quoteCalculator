@@ -1,6 +1,6 @@
 /**
  * Vite plugin for the static pages:
- *  - <!--@head-->, <!--@header-->, <!--@footer-->: shared head tags, header and footer
+ *  - <!--@head[:variant]-->, <!--@header[:landing]-->, <!--@footer[:landing]-->: shared head tags, header and footer
  *  - {{tokens}}: prices taken straight from the trade config, so the guides can
  *    never disagree with the calculator (see `tokens` below for the list)
  *  - <!--@table:Category--> / <!--@table:all--> / <!--@addons-->: price tables
@@ -13,6 +13,7 @@ import site from '../site.config.js';
 import trade from '../src/trades/pressure-washing.js';
 import { applySettings, calculateQuote } from '../src/calculator/pricing.js';
 import { rateMoney, money, unitLabel } from '../src/ui/format.js';
+import { logoMark } from '../src/brand/logo.js';
 
 const config = applySettings(trade);
 const cur = config.currency;
@@ -75,6 +76,8 @@ const tokens = {
   year: () => String(site.year),
   site: () => site.name,
   url: () => site.url,
+  // {{host}} -> "quotetruck.pages.dev", the address without https://
+  host: () => new URL(site.url).host,
   updated: () => site.contentUpdated,
   updatedLong: () => new Date(`${site.contentUpdated}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
   min: () => money(config.minimumCharge, cur),
@@ -106,7 +109,7 @@ const tokens = {
   story: (id) => pct(config.stories.find((s) => s.id === id).multiplier),
   fee: (id) => money(config.fees.find((f) => f.id === id).amount, cur),
   // {{link:driveway}} -> calculator link with that job added
-  link: (id) => { service(id); return `/?job=${id}`; },
+  link: (id) => { service(id); return `/quote/?job=${id}`; },
 };
 
 function replaceTokens(html, file) {
@@ -175,7 +178,12 @@ function expandTables(html, file) {
 
 // ---------- Shared chrome ----------
 
-function headTags(html, path) {
+/**
+ * Head tags. `variant`: '' (guide, privacy and 404 pages: src/styles/guide.css),
+ * 'landing' (home page: src/styles/app.css) or 'app' (the React app imports its
+ * own styles).
+ */
+function headTags(html, path, variant = '') {
   const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? site.name;
   const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
   const canonical = site.url + path;
@@ -184,7 +192,8 @@ function headTags(html, path) {
     <link rel="canonical" href="${canonical}">`}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#040910">
+    <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${site.name}">
     <meta property="og:title" content="${title}">
@@ -194,48 +203,52 @@ function headTags(html, path) {
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="/src/site.css">`;
+    <link rel="stylesheet" href="${variant === 'guide' || !variant ? '/src/styles/guide.css' : '/src/styles/app.css'}">`;
 }
 
-const logo = `<svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f56c3"/><path d="M6 11h12v10H6zM18 14h4.5l3.5 3.5V21h-8z" fill="#fff"/><circle cx="10" cy="22" r="2.6" fill="#1f56c3" stroke="#fff" stroke-width="1.6"/><circle cx="22" cy="22" r="2.6" fill="#1f56c3" stroke="#fff" stroke-width="1.6"/></svg>`;
-
-function header(path) {
-  const links = site.nav.map((n) => {
-    const current = n.href === path;
-    return `<a href="${n.href}"${current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`;
-  }).join('');
+/**
+ * Site header, the same on every page (the quote app draws a copy in App.jsx).
+ * On the home page it floats over the hero (`overlay`); elsewhere it sits at
+ * the top of the page. Either way it has no background of its own.
+ */
+function landingHeader(overlay = true, path = '/') {
+  const navLink = (href, label) => {
+    const current = href === path;
+    return `<a href="${href}"${current ? ' aria-current="page"' : ''} class="hidden rounded-md px-3 py-2 transition-colors hover:text-white sm:inline-block ${current ? 'text-white' : 'text-clean-200'}">${label}</a>`;
+  };
   return `
-  <a class="skip-link" href="#content">Skip to content</a>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="brand-link" href="/" aria-label="${site.name} home">${logo}<span>${site.name}</span></a>
-      <nav class="site-nav" aria-label="Main">${links}</nav>
+  <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2" href="#content">Skip to content</a>
+  <header${overlay ? ' class="absolute inset-x-0 top-0 z-20"' : ''}>
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6">
+      <a href="/" class="font-display flex items-center gap-2 text-xl font-bold text-clean-50" aria-label="${site.name} home">${logoMark(24, 'shrink-0')}<span>${site.name}</span></a>
+      <nav aria-label="Main" class="flex items-center gap-1 text-sm">
+        <a href="/"${path === '/' ? ' aria-current="page"' : ''} class="inline-flex h-10 items-center rounded-md px-2.5 transition-colors hover:text-white sm:px-3 ${path === '/' ? 'text-white' : 'text-clean-200'}">Home</a>
+        ${navLink('/pressure-washing-prices/', 'Price guide')}
+        ${navLink('/pressure-washing-quote-template/', 'Quote template')}
+        <a href="/quote/" class="ml-1 inline-flex h-10 items-center whitespace-nowrap rounded-lg border border-go/60 bg-[#172435] px-3.5 font-semibold text-clean-100 transition-colors hover:border-go/85 hover:bg-[#213247] sm:px-4"><span class="sm:hidden">Quote</span><span class="hidden sm:inline">Start a quote</span></a>
+      </nav>
     </div>
   </header>`;
 }
 
-function footer() {
+function landingFooter() {
+  const col = (title, items) => `
+      <nav aria-label="${esc(title)}">
+        <h2 class="mb-3 text-sm text-clean-300">${esc(title)}</h2>
+        <ul class="space-y-2 text-sm">${items.map((g) => `<li><a class="text-clean-100 transition-colors hover:text-white" href="${esc(g.href)}"${g.ext ? ' rel="noopener"' : ''}>${esc(g.label)}</a></li>`).join('')}</ul>
+      </nav>`;
+  const about = [{ href: '/quote/', label: 'Create Quote' }, { href: '/privacy/', label: 'Privacy' }];
+  if (site.feedbackUrl) about.push({ href: site.feedbackUrl, label: 'Send feedback', ext: true });
   return `
-  <footer class="site-footer">
-    <div class="site-footer-inner">
+  <footer class="bg-slab text-clean-100">
+    <div class="edge" aria-hidden="true"></div>
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-[1.4fr_1fr_1fr] sm:px-6">
       <div>
-        <a class="brand-link" href="/">${logo}<span>${site.name}</span></a>
-        <p>Free price calculator and quote maker for pressure washing businesses. Your prices and customers stay on your device.</p>
-      </div>
-      <nav aria-label="Guides">
-        <h2>Pricing guides</h2>
-        <ul>${site.guides.map((g) => `<li><a href="${g.href}">${esc(g.label)}</a></li>`).join('')}</ul>
-      </nav>
-      <nav aria-label="About">
-        <h2>${site.name}</h2>
-        <ul>
-          <li><a href="/">Price calculator</a></li>
-          <li><a href="/privacy/">Privacy</a></li>${site.feedbackUrl ? `
-          <li><a href="${esc(site.feedbackUrl)}" rel="noopener">Send feedback</a></li>` : ''}
-        </ul>
-      </nav>
+        <a href="/" class="font-display flex items-center gap-2 text-xl font-bold text-clean-50">${logoMark(22, 'shrink-0')}<span>${site.name}</span></a>
+        <p class="mt-3 max-w-xs text-sm text-clean-300">Free price calculator and quote maker for pressure washing businesses. Your prices and customers stay on your device.</p>
+      </div>${col('Pricing guides', site.guides)}${col('Quote Truck', about)}
     </div>
-    <p class="site-footer-legal">© ${new Date(site.contentUpdated).getFullYear()} ${site.name}. Prices are starting points based on published US rates; set your own in the calculator.</p>
+    <p class="mx-auto max-w-6xl border-t border-white/10 px-4 py-6 text-xs text-clean-300 sm:px-6">© ${new Date(site.contentUpdated).getFullYear()} ${site.name}. Prices are starting points based on published US rates; set your own in the calculator.</p>
   </footer>`;
 }
 
@@ -253,10 +266,15 @@ export default function sitePlugin() {
       handler(html, ctx) {
         const file = ctx.filename;
         const path = pagePath(root, file);
+        // One look everywhere: the Blueprint theme (src/styles/app.css).
         let out = html
-          .replace('<!--@head-->', headTags(html, path))
-          .replace('<!--@header-->', header(path))
-          .replace('<!--@footer-->', footer());
+          .replace('<html lang="en">', '<html lang="en" class="dark theme-blueprint">')
+          .replace(/<!--@head(?::(\w+))?-->/, (_, variant) => headTags(html, path, variant))
+          .replace(/<!--@logo:(\d+)-->/g, (_, size) => logoMark(Number(size), 'shrink-0'))
+          .replace('<!--@header:landing-->', landingHeader())
+          .replace('<!--@footer:landing-->', landingFooter())
+          .replace('<!--@header-->', landingHeader(false, path))
+          .replace('<!--@footer-->', landingFooter());
         out = expandTables(out, file);
         out = replaceTokens(out, file);
         return out;
