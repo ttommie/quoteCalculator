@@ -10,6 +10,8 @@ import {
   esc, money, unitLabel, serviceRateLabel, addOnRateLabel, surchargeLabel, groupBy,
 } from './format.js';
 import { openSettings } from './settings.js';
+import { openQuoteDetails } from './quote-details.js';
+import { jobDetail, addOnName } from '../quote/document.js';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -54,15 +56,22 @@ export function mountApp(root, store) {
 
       <aside class="summary" aria-label="Quote total">
         <div class="summary-inner">
-          <button type="button" class="summary-toggle" data-action="toggle-summary" aria-expanded="false" aria-controls="breakdown">
-            <span class="summary-label">Quote total</span>
-            <span class="summary-total" data-total>$0</span>
-            <span class="summary-more"><span data-more-text>Details</span>
-              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 12.5 10 7.5l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-          </button>
+          <div class="summary-bar">
+            <button type="button" class="summary-toggle" data-action="toggle-summary" aria-expanded="false" aria-controls="breakdown">
+              <span class="summary-label">Quote total
+                <span class="summary-more"><span data-more-text>Details</span>
+                  <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 12.5 10 7.5l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+              <span class="summary-total" data-total>$0</span>
+            </button>
+            <button type="button" class="btn btn-primary" data-action="create-quote">Create quote</button>
+          </div>
           <h2 class="summary-heading">Quote total</h2>
           <div class="breakdown" id="breakdown"></div>
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary btn-block" data-action="create-quote">Create quote</button>
+          </div>
         </div>
       </aside>
     </div>
@@ -233,21 +242,16 @@ export function mountApp(root, store) {
     }
 
     els.total.textContent = money(result.total, c);
+    const empty = result.jobs.length === 0 && result.customLines.length === 0;
+    for (const b of root.querySelectorAll('[data-action="create-quote"]')) b.disabled = empty;
 
-    const conditionLabel = (id) => store.config.conditions.find((x) => x.id === id)?.label;
-    const storyLabel = (id) => store.config.stories.find((x) => x.id === id)?.label;
 
     const rows = [];
     for (const j of result.jobs) {
-      const qj = jobByUid(j.uid);
-      const s = serviceById(j.serviceId);
-      const details = [];
-      if (s.unit !== 'flat') details.push(`${j.size.toLocaleString('en-US')} ${unitLabel(s.unit)}`);
-      if (s.usesCondition !== false && qj?.conditionId && qj.conditionId !== store.config.conditions[0]?.id) details.push(conditionLabel(qj.conditionId));
-      if (s.usesStories && qj?.storyId && qj.storyId !== store.config.stories[0]?.id) details.push(storyLabel(qj.storyId));
-      rows.push(`<div class="row"><span>${esc(j.label)}<small>${esc(details.join(' · '))}</small></span><span>${money(j.base, c)}</span></div>`);
+      const detail = jobDetail(store.config, jobByUid(j.uid), j);
+      rows.push(`<div class="row"><span>${esc(j.label)}<small>${esc(detail)}</small></span><span>${money(j.base, c)}</span></div>`);
       for (const a of j.addOns) {
-        rows.push(`<div class="row row-sub"><span>${esc(a.label.replace(/ \(per stain\)$/, ''))}${a.pricing === 'each' ? ` × ${a.qty}` : ''}</span><span>${money(a.amount, c)}</span></div>`);
+        rows.push(`<div class="row row-sub"><span>${esc(addOnName(a.label))}${a.pricing === 'each' ? ` × ${a.qty}` : ''}</span><span>${money(a.amount, c)}</span></div>`);
       }
     }
     for (const l of result.customLines) {
@@ -341,6 +345,10 @@ export function mountApp(root, store) {
           store.clearQuote();
           renderAll();
         }
+        break;
+
+      case 'create-quote':
+        openQuoteDetails(store);
         break;
 
       case 'open-settings':

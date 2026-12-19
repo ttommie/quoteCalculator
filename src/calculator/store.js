@@ -3,6 +3,7 @@
  * browser (localStorage) so a refresh doesn't lose anything.
  */
 import { applySettings } from './pricing.js';
+import { newQuoteDetails, nextNumberAfter, FIRST_QUOTE_NUMBER } from '../quote/document.js';
 
 /** Unique id for jobs and lines. (crypto.randomUUID needs https, which a phone
  * testing over home Wi-Fi doesn't have, so use a simple counter instead.) */
@@ -33,9 +34,15 @@ const emptyQuote = () => ({ jobs: [], customLines: [], discount: { type: 'amount
  * @param {import('../trades/types.js').TradeConfig} trade
  */
 export function createStore(trade) {
-  const keys = { quote: `nqc:${trade.id}:quote`, settings: `nqc:${trade.id}:settings` };
+  const keys = {
+    quote: `nqc:${trade.id}:quote`,
+    settings: `nqc:${trade.id}:settings`,
+    business: 'nqc:business', // one business, shared by every trade
+  };
 
   let settings = load(keys.settings, {});
+  /** @type {import('../quote/document.js').Business} */
+  let business = load(keys.business, {});
   let quote = { ...emptyQuote(), ...load(keys.quote, {}) };
   // Drop anything malformed or for services that no longer exist.
   const serviceIds = new Set(trade.services.map((s) => s.id));
@@ -49,6 +56,7 @@ export function createStore(trade) {
     get config() { return config; },
     get quote() { return quote; },
     get settings() { return settings; },
+    get business() { return business; },
 
     /** Change the quote in place, then save. */
     updateQuote(fn) {
@@ -67,6 +75,33 @@ export function createStore(trade) {
       settings = {};
       config = applySettings(trade, settings);
       save(keys.settings, settings);
+    },
+
+    /** Change the business details in place, then save. Returns false if the
+     * browser refused to save (e.g. the logo is too big for storage). */
+    updateBusiness(fn) {
+      fn(business);
+      try {
+        localStorage.setItem(keys.business, JSON.stringify(business));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+
+    /** Quote number, customer and dates for the current quote, created on first use. */
+    ensureDetails() {
+      if (!quote.details) {
+        quote.details = newQuoteDetails(business);
+        save(keys.quote, quote);
+      }
+      return quote.details;
+    },
+
+    /** After a quote is downloaded or shared, move the counter past its number. */
+    markQuoteSent() {
+      const next = nextNumberAfter(quote.details?.number, business.nextNumber ?? FIRST_QUOTE_NUMBER);
+      if (next !== business.nextNumber) this.updateBusiness((b) => { b.nextNumber = next; });
     },
 
     clearQuote() {
