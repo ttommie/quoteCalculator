@@ -7,72 +7,19 @@
  * allow sharing straight after a tap.
  */
 import { useEffect, useRef, useState } from 'react';
-import { ChevronRight, Copy, Download, Mail, MessageSquare, Pencil, Share2 } from 'lucide-react';
+import { Check, ChevronRight, Copy, Download, Mail, MessageSquare, Pencil, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { buildQuoteDocument, quoteFileName } from '@/quote/document.js';
 import { quoteToText } from '@/quote/text.js';
 import { customerEmail, customerPhone, emailLink, textLink } from '@/quote/send-links.js';
-import { createQuotePdf, preloadPdf } from '@/quote/pdf.js';
+import { LAYOUTS, createQuotePdf, layoutOrDefault, preloadPdf } from '@/quote/pdf.js';
+import { QuotePreview } from './QuotePreview.jsx';
 import { money } from '@/ui/format.js';
 import { track } from '@/track.js';
-import site from '../../../site.config.js';
 import { canShareFiles, copyText, downloadBlob } from '../lib/share.js';
 import { cn } from '@/lib/utils';
 import { useQuote } from '../state.js';
-
-function QuotePreview({ doc }) {
-  const cur = doc.currency;
-  return (
-    <article className="light rounded-lg bg-white p-5 text-[13px] leading-snug text-grime-900 shadow-[0_1px_2px_rgb(28_29_26/0.08),0_12px_32px_rgb(28_29_26/0.10)] sm:p-8" aria-label="Quote preview">
-      <header className="flex items-start justify-between gap-4 border-b border-border pb-4">
-        <div className="min-w-0">
-          {doc.business.logo && <img src={doc.business.logo.dataUrl} alt="" className="mb-2 max-h-12 max-w-32 object-contain" />}
-          <p className="text-base font-semibold">{doc.business.name}</p>
-          {doc.business.tagline && <p className="text-xs text-muted-foreground">{doc.business.tagline}</p>}
-          <p className="mt-1 text-xs text-muted-foreground">{doc.business.contactLines.join(' · ')}</p>
-        </div>
-        <div className="shrink-0 text-right text-xs">
-          <p className="font-display mb-1 text-2xl font-bold">Service Quote</p>
-          <p className="font-mono">{doc.number}</p>
-          <p className="text-muted-foreground">{doc.date}</p>
-          {doc.validUntil && <p className="text-muted-foreground">Valid until {doc.validUntil}</p>}
-        </div>
-      </header>
-      {(doc.customer.name || doc.customer.contact || doc.customer.address) && (
-        <div className="border-b border-border py-3">
-          <p className="text-xs text-muted-foreground">Prepared for</p>
-          <p className="font-medium">{doc.customer.name}</p>
-          {doc.customer.contact && <p className="text-xs">{doc.customer.contact}</p>}
-          {doc.customer.address && <p className="text-xs whitespace-pre-line">{doc.customer.address}</p>}
-        </div>
-      )}
-      <ul className="divide-y divide-border tnum">
-        {doc.lines.map((l, i) => (
-          <li key={i} className={l.sub ? 'flex justify-between py-1.5 pl-4 text-muted-foreground' : 'flex justify-between py-2'}>
-            <span>{l.label}{l.detail && <span className="block text-xs text-muted-foreground">{l.detail}</span>}</span>
-            <span>{money(l.amount, cur)}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="ml-auto max-w-64 border-t-2 border-grime-900 pt-2 tnum">
-        {doc.adjustments.map((a) => (
-          <p key={a.label} className={'flex justify-between py-0.5'}>
-            <span>{a.label}</span>
-            <span>{a.kind === 'subtotal' ? money(a.amount, cur) : `${a.amount < 0 ? '−' : '+'}${money(Math.abs(a.amount), cur)}`}</span>
-          </p>
-        ))}
-        <p className="mt-1 flex items-baseline justify-between">
-          <span className="font-semibold">Total</span>
-          <span className="font-display text-2xl font-bold">{money(doc.total, cur)}</span>
-        </p>
-      </div>
-      {doc.notes && <div className="mt-4"><p className="font-semibold">Notes</p><p className="whitespace-pre-line">{doc.notes}</p></div>}
-      {doc.terms && <div className="mt-4"><p className="font-semibold">Terms</p><p className="text-xs text-muted-foreground">{doc.terms}</p></div>}
-      <p className="mt-6 flex gap-6 text-xs text-muted-foreground"><span className="flex-1 border-t border-grime-500 pt-1">Accepted by</span><span className="w-28 border-t border-grime-500 pt-1">Date</span></p>
-    </article>
-  );
-}
 
 /** One block of the review: a title, an Edit link back to the step it came from, and its rows. */
 function ReviewCard({ title, onEdit, children }) {
@@ -168,19 +115,21 @@ export function ReviewStep({ onEdit }) {
 /** Step 4: the PDF is ready; pick how to send it. */
 export function SendStep() {
   const { store, act, result, version } = useQuote();
-  const [sent, setSent] = useState(false);
+  const [used, setUsed] = useState(() => new Set()); // ways already tapped show a check
   const [busy, setBusy] = useState(false);
   const share = canShareFiles();
   const cached = useRef(null); // { key, blob, name }
 
   const buildDoc = () => buildQuoteDocument({ config: store.config, quote: store.quote, result, business: store.business, details: store.quote.details });
   const doc = store.quote.details ? buildDoc() : null;
-  const key = JSON.stringify([store.quote, store.business, store.config]);
+  const key = JSON.stringify([store.quote, store.business, store.config]); // includes the layout
+  const layout = layoutOrDefault(store.business.pdfLayout);
+  const pickLayout = (id) => act((st) => st.updateBusiness((b) => { b.pdfLayout = id; }));
 
   async function buildPdf() {
     if (cached.current?.key === key) return cached.current;
     const d = buildDoc();
-    const blob = await createQuotePdf(d);
+    const blob = await createQuotePdf(d, layout);
     cached.current = { key, blob, name: quoteFileName(d) };
     return cached.current;
   }
@@ -192,10 +141,11 @@ export function SendStep() {
     return () => clearTimeout(t);
   }, [version]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const done = (action, msg) => {
+  // way: the card to tick (Share can end in a download, but its card still gets the check).
+  const done = (action, msg, way = action) => {
+    setUsed((u) => new Set(u).add(way));
     act((st) => st.markQuoteSent());
     track(action);
-    setSent(true);
     toast.success(msg);
   };
 
@@ -226,7 +176,7 @@ export function SendStep() {
     } catch (err) {
       if (err?.name === 'AbortError') return;
       downloadBlob(fresh.blob, fresh.name);
-      done('download', "Sharing didn't work here, so the PDF was downloaded instead.");
+      done('download', "Sharing didn't work here, so the PDF was downloaded instead.", 'share');
     }
   }
 
@@ -267,12 +217,16 @@ export function SendStep() {
           const Icon = w.icon;
           const inner = (
             <>
-              <span className={cn('grid size-11 shrink-0 place-items-center rounded-lg', i === 0 ? 'bg-go text-go-ink' : 'bg-tile text-tile-foreground')}><Icon className="size-5" strokeWidth={1.75} /></span>
+              <span className={cn('grid size-11 shrink-0 place-items-center rounded-lg', 'bg-tile text-tile-foreground')}><Icon className="size-5" strokeWidth={1.75} /></span>
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block font-medium">{w.label}</span>
                 <span className="block truncate text-sm text-muted-foreground">{w.hint}</span>
               </span>
-              <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              {/* The arrow turns into a check once this way has been used. */}
+              <span className="relative grid size-5 shrink-0 place-items-center" aria-hidden="true">
+                <ChevronRight className={cn('absolute size-4 text-muted-foreground transition-[opacity,transform] duration-300', used.has(w.key) && 'scale-50 opacity-0')} />
+                <Check className={cn('absolute size-5 text-go transition-[opacity,transform] duration-300', used.has(w.key) ? 'scale-100 opacity-100' : 'scale-50 opacity-0')} strokeWidth={2.5} />
+              </span>
             </>
           );
           const cls = 'flex w-full items-center gap-3 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:border-go/60 hover:bg-[#172435] disabled:opacity-60';
@@ -286,16 +240,48 @@ export function SendStep() {
         })}
       </ul>
 
-      {sent && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
-          <p className="text-sm">
-            Quote {doc.number} is on its way.
-            {site.feedbackUrl && <> <a className="font-medium text-go-text underline underline-offset-2" href={site.feedbackUrl} target="_blank" rel="noopener">How did it go?</a></>}
-          </p>
+      {/* The layout picker: the preview below and the PDF that goes out follow it. */}
+      <div>
+        <p className="mb-2 text-sm text-muted-foreground" id="layout-label">PDF layout</p>
+        <div role="radiogroup" aria-labelledby="layout-label" className="grid grid-cols-4 gap-2">
+          {LAYOUTS.map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              role="radio"
+              aria-checked={layout === l.id}
+              onClick={() => pickLayout(l.id)}
+              className={cn(
+                'flex flex-col items-center gap-1.5 rounded-xl border p-2 text-xs font-medium transition-colors',
+                layout === l.id ? 'border-go bg-[#172435] text-foreground ring-1 ring-go' : 'border-border bg-card text-muted-foreground hover:border-go/40 hover:text-foreground',
+              )}
+            >
+              <LayoutThumb id={l.id} />
+              {l.label}
+            </button>
+          ))}
         </div>
-      )}
+      </div>
 
-      <QuotePreview doc={doc} />
+      <QuotePreview doc={doc} layout={layout} />
     </div>
+  );
+}
+
+/** A tiny sketch of each layout for the picker. */
+function LayoutThumb({ id }) {
+  const bar = 'h-[3px] rounded-full bg-[#c9ced6]';
+  return (
+    <span aria-hidden="true" className={cn('relative flex h-14 w-11 flex-col gap-[3px] overflow-hidden rounded-[3px] bg-white p-1.5', id === 'modern' && 'border-l-[3px] border-[#2f6fd0]')}>
+      {id === 'bold' && <span className="-mx-1.5 -mt-1.5 mb-0.5 h-3.5 bg-[#0f1a2b]" />}
+      {id === 'classic' && <span className="flex justify-between"><span className="h-[3px] w-3 rounded-full bg-[#17202a]" /><span className="h-[4px] w-4 rounded-full bg-[#17202a]" /></span>}
+      {id === 'modern' && <span className="h-[5px] w-6 rounded-full bg-[#17202a]" />}
+      {id === 'modern' && <span className="flex gap-[3px]"><span className="h-2 flex-1 rounded-[2px] bg-[#eef0f3]" /><span className="h-2 flex-1 rounded-[2px] bg-[#eef0f3]" /></span>}
+      {id === 'compact' && <span className="h-[4px] rounded-[1px] bg-[#17202a]" />}
+      <span className={bar} />
+      <span className={cn(bar, id === 'compact' && 'bg-[#e4e7eb]')} />
+      <span className={bar} />
+      <span className={cn('mt-auto ml-auto h-[4px] w-4 rounded-full', id === 'modern' ? 'bg-[#2f6fd0]' : id === 'bold' ? 'bg-[#bcd3f2]' : 'bg-[#17202a]')} />
+    </span>
   );
 }

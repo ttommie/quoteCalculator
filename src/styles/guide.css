@@ -33,7 +33,7 @@
     margin-bottom: 1rem;
   }
   .prose .lede { font-size: 1.25rem; line-height: 1.55; color: color-mix(in srgb, var(--foreground) 82%, transparent); margin-bottom: 0.75rem; }
-  .prose .updated { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted-foreground); }
+  .prose .updated { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.75rem; color: var(--muted-foreground); }
   .prose h2 {
     font-family: var(--font-sans);
     font-stretch: 78%;
