@@ -54,23 +54,13 @@
   .prose a:not(.btn) { color: var(--go-text); text-decoration: underline; text-underline-offset: 4px; }
   .prose a:not(.btn):hover { color: var(--foreground); }
 
-  /* Short answer: a card with the clean stripe along its top. */
+  /* Short answer: a raised card, no border. */
   .answer {
-    position: relative;
-    overflow: hidden;
     margin: 1.75rem 0;
-    padding: 1.5rem 1.25rem 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: 0.875rem;
+    padding: 1.25rem;
+    border-radius: calc(var(--radius) - 4px);
     background: var(--card);
-  }
-  .answer::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 4px;
-    background: var(--clean-200);
-    box-shadow: inset 0 -1.5px 0 var(--go);
+    box-shadow: var(--shadow-surface);
   }
   .answer p:last-child { margin-bottom: 0; }
   .answer-label { font-size: 0.875rem; font-weight: 600; color: var(--go-text); margin-bottom: 0.25rem !important; }
@@ -79,16 +69,16 @@
   .math {
     margin: 0 0 1rem;
     padding: 1rem 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: 0.875rem;
+    border-radius: calc(var(--radius) - 4px);
     background: var(--card);
+    box-shadow: var(--shadow-surface);
     font-variant-numeric: tabular-nums;
   }
   .math p { margin: 0 0 0.25rem; }
   .math .math-total { margin: 0.5rem 0 0; padding-top: 0.5rem; border-top: 2px solid var(--foreground); font-weight: 600; }
 
   /* Price tables (built by build/site-plugin.js) */
-  .table-wrap { overflow-x: auto; margin: 0 0 1.5rem; border: 1px solid var(--border); border-radius: 0.875rem; background: var(--card); }
+  .table-wrap { overflow-x: auto; margin: 0 0 1.5rem; border-radius: calc(var(--radius) - 4px); background: var(--card); box-shadow: var(--shadow-surface); }
   .price-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
   .price-table caption { text-align: left; padding: 0.75rem 1rem; font-weight: 600; }
   .price-table th, .price-table td { padding: 0.75rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
@@ -97,28 +87,18 @@
   .price-table tbody tr:last-child > * { border-bottom: 0; }
   .price-table td { white-space: nowrap; }
 
-  /* Call to action: a slab of dark concrete with the clean stripe. */
+  /* Call to action: a primary-tinted card. */
   .cta {
-    position: relative;
-    overflow: hidden;
     display: grid;
     justify-items: start;
     gap: 0.75rem;
     margin: 3rem 0;
-    padding: 1.75rem 1.5rem 1.5rem;
-    border-radius: 1rem;
-    background: var(--slab);
-    color: var(--clean-200);
+    padding: 1.5rem;
+    border-radius: calc(var(--radius) - 4px);
+    background: color-mix(in srgb, var(--primary) 15%, var(--card));
+    color: var(--muted-foreground);
   }
-  .cta::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 4px;
-    background: var(--clean-200);
-    box-shadow: inset 0 -1.5px 0 var(--go);
-  }
-  .prose .cta h2 { margin: 0; color: var(--clean-50); font-size: 1.75rem; }
+  .prose .cta h2 { margin: 0; color: var(--foreground); font-size: 1.75rem; }
   .cta p { margin: 0 !important; }
 
   .btn {
@@ -126,21 +106,21 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0 1.25rem;
-    border-radius: var(--radius);
+    min-height: var(--control-h);
+    padding: 0 1rem;
+    border-radius: calc(var(--radius) - 4px);
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
     transition: background-color 150ms;
   }
   .btn-primary { background: var(--go); color: var(--go-ink); }
-  .btn-primary:hover { background: var(--go-hover); }
-  .btn-large { min-height: 3rem; padding: 0 1.5rem; font-size: 1rem; }
+  .btn-primary:hover { background: color-mix(in srgb, var(--primary) 85%, transparent); }
+  .btn-large { min-height: 2.75rem; padding: 0 1.25rem; font-size: 1rem; }
 
   /* Screenshots of real quotes stay on white: they're paper. */
   .figure { margin: 1.75rem 0; }
-  .figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 0.75rem; background: #fff; box-shadow: 0 12px 32px rgb(0 0 0 / 0.18); }
+  .figure img { display: block; width: 100%; height: auto; border-radius: calc(var(--radius) - 4px); background: #fff; box-shadow: var(--shadow-float); }
   .figure figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
 
   .related ul { list-style: none; padding: 0; }

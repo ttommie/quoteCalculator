@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '
 import { money } from '@/ui/format.js';
 import { jobDetail, addOnName } from '@/quote/document.js';
 import { useQuote } from '../state.js';
+import { useCountUp } from '../useCountUp.js';
 
 export function Breakdown() {
   const { store, result } = useQuote();
@@ -64,15 +65,16 @@ export function Breakdown() {
 export function TotalBar({ next }) {
   const { store, result } = useQuote();
   const [open, setOpen] = useState(false);
+  const cur = store.config.currency;
+  const shown = useCountUp(result.total, 'quote-total'); // counts up (or down) when the total changes
   return (
     <>
-      <div className="fixed inset-x-0 bottom-0 z-40 bg-stub text-stub-foreground">
-        <div className="edge-stub" aria-hidden="true" />
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-sidebar-border bg-stub text-stub-foreground">
         <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <button type="button" onClick={() => setOpen(true)} className="min-w-0 flex-1 text-left">
+          <button type="button" onClick={() => setOpen(true)} className="press-soft min-w-0 flex-1 text-left">
             <span className="flex items-center gap-1 text-xs text-stub-muted">Quote total <ChevronUp className="size-3.5" /></span>
-            <span className="font-total block text-[28px] leading-none font-semibold text-stub-total tnum">{money(result.total, store.config.currency)}</span>
-            <span className="sr-only">, show the breakdown</span>
+            <span aria-hidden="true" className="font-total block text-[28px] leading-none font-semibold text-stub-total tnum">{money(shown, cur)}</span>
+            <span className="sr-only">{money(result.total, cur)}, show the breakdown</span>
           </button>
           {next && (next.quiet ? (
             <Button variant="outline" size="lg" className="bg-card" onClick={next.onClick}>{next.label}</Button>
@@ -81,16 +83,16 @@ export function TotalBar({ next }) {
             <button
               type="button"
               onClick={next.onClick}
-              className="inline-flex h-12 shrink-0 items-stretch overflow-hidden rounded-lg border border-go/60 bg-[#172435] text-base font-semibold text-clean-100 transition-colors hover:border-go/85 hover:bg-[#213247] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+              className="press inline-flex h-11 shrink-0 items-stretch overflow-hidden rounded-sm bg-primary text-base font-semibold text-primary-foreground hover:bg-primary/85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
             >
               <span className="flex items-center px-4">{next.label}</span>
-              <span className="flex items-center border-l border-go/35 px-3 text-go" aria-hidden="true"><ChevronRight className="size-[18px]" /></span>
+              <span className="flex items-center border-l border-primary-foreground/20 px-3" aria-hidden="true"><ChevronRight className="size-[18px]" /></span>
             </button>
           ))}
         </div>
       </div>
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="bottom" className="max-h-[80dvh] gap-0 overflow-y-auto rounded-t-2xl p-0">
+        <SheetContent side="bottom" className="max-h-[80dvh] gap-0 overflow-y-auto rounded-t-lg p-0">
           <SheetHeader className="border-b border-border">
             <SheetTitle>Price breakdown</SheetTitle>
             <SheetDescription className="sr-only">Every line on this quote</SheetDescription>

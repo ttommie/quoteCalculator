@@ -4,7 +4,7 @@
  * pinned to the bottom of the screen.
  */
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus, SlidersHorizontal } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Moon, Plus, SlidersHorizontal, Sun } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -39,6 +39,10 @@ function JobsStep({ openUid, setOpenUid, onAdd, onNewQuote, onPrices }) {
   const custom = store.quote.customLines;
   const extras = useActiveExtras();
   const empty = jobs.length === 0 && custom.length === 0;
+  // Cards already on the list when the step opened don't animate; ones added after do.
+  const seen = useRef(null);
+  seen.current ??= new Set([...jobs, ...custom].map((x) => x.uid));
+  const isNew = (uid) => !seen.current.has(uid);
 
   const openPicker = (tab) => { setPickTab(tab); setPicking(true); };
   const onExtraDone = (message) => {
@@ -51,7 +55,7 @@ function JobsStep({ openUid, setOpenUid, onAdd, onNewQuote, onPrices }) {
     <button
       type="button"
       onClick={() => openPicker(EXTRAS_TAB)}
-      className="mt-3 flex w-full items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-left transition-colors hover:border-go/60 hover:bg-[#172435]"
+      className="press-soft mt-3 flex w-full items-center gap-3 rounded-sm surface px-4 py-3 text-left hover:bg-accent"
     >
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block text-sm text-muted-foreground">Extras</span>
@@ -63,7 +67,7 @@ function JobsStep({ openUid, setOpenUid, onAdd, onNewQuote, onPrices }) {
 
   const sheet = (
     <Sheet open={picking} onOpenChange={setPicking}>
-      <SheetContent side="bottom" className="max-h-[85dvh] gap-0 overflow-y-auto rounded-t-2xl p-0">
+      <SheetContent side="bottom" className="max-h-[85dvh] gap-0 overflow-y-auto rounded-t-lg p-0">
         <SheetHeader className="border-b border-border">
           <SheetTitle className="font-display text-2xl">Add a job</SheetTitle>
           <SheetDescription className="sr-only">Pick a job type to add to the quote</SheetDescription>
@@ -87,9 +91,9 @@ function JobsStep({ openUid, setOpenUid, onAdd, onNewQuote, onPrices }) {
           <button
             type="button"
             onClick={() => openPicker()}
-            className="group flex w-full items-center gap-4 rounded-xl border border-dashed border-go/45 bg-card p-5 text-left transition-[border-color,background-color] hover:border-go hover:bg-[#172435]"
+            className="press-soft group flex w-full items-center gap-4 rounded-sm surface p-5 text-left hover:bg-accent"
           >
-            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-go text-go-ink transition-colors group-hover:bg-go-hover">
+            <span className="grid size-12 shrink-0 place-items-center rounded-sm bg-primary text-primary-foreground transition-colors group-hover:bg-primary/85">
               <Plus className="size-6" strokeWidth={2.25} />
             </span>
             <span className="leading-tight">
@@ -115,13 +119,14 @@ function JobsStep({ openUid, setOpenUid, onAdd, onNewQuote, onPrices }) {
                 job={job}
                 priced={result.jobs.find((j) => j.uid === job.uid)}
                 open={openUid === job.uid}
+                isNew={isNew(job.uid)}
                 onToggle={() => setOpenUid(openUid === job.uid ? null : job.uid)}
               />
             ))}
-            {custom.map((line) => <CustomLineCard key={line.uid} line={line} open={openUid === line.uid} onToggle={() => setOpenUid(openUid === line.uid ? null : line.uid)} />)}
+            {custom.map((line) => <CustomLineCard key={line.uid} line={line} isNew={isNew(line.uid)} open={openUid === line.uid} onToggle={() => setOpenUid(openUid === line.uid ? null : line.uid)} />)}
           </div>
           {extrasRow}
-          <Button variant="outline" size="lg" className="mt-3 w-full border-dashed bg-transparent" onClick={() => openPicker()}>
+          <Button variant="outline" size="lg" className="mt-3 w-full" onClick={() => openPicker()}>
             <Plus /> Add a job
           </Button>
         </>
@@ -142,7 +147,7 @@ function StepHeader({ step, canReach, go }) {
     <nav aria-label="Quote steps" className="mb-6">
       <div className="mb-3 flex h-9 items-center justify-between text-sm">
         {prev ? (
-          <button type="button" onClick={() => go(prev.id)} className="-ml-2 inline-flex h-9 items-center gap-1 rounded-lg px-2 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground">
+          <button type="button" onClick={() => go(prev.id)} className="press -ml-2 inline-flex h-control items-center gap-1 rounded-sm px-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
             <ChevronLeft className="size-4" aria-hidden="true" /> {prev.label}
           </button>
         ) : <span />}
@@ -159,7 +164,7 @@ function StepHeader({ step, canReach, go }) {
               aria-label={`${s.label}${i < index ? ' (done)' : ''}`}
               className="group block w-full py-1 disabled:cursor-default"
             >
-              <span className={cn('block h-1.5 rounded-full transition-colors duration-300', i <= index ? 'bg-go' : 'bg-white/10', i < index && 'group-hover:bg-go-hover')} />
+              <span className={cn('block h-1.5 rounded-full transition-colors duration-300', i <= index ? 'bg-primary' : 'bg-foreground/10', i < index && 'group-hover:bg-primary/85')} />
             </button>
           </li>
         ))}
@@ -174,6 +179,9 @@ export default function App({ store }) {
   const q = useQuoteState(store);
   const { result, act } = q;
   const [step, go] = useStep();
+  const firstStep = useRef(step);
+  const stepMoved = useRef(false);
+  if (step !== firstStep.current) stepMoved.current = true;
   const [openUid, setOpenUid] = useState(null);
   const [prices, setPrices] = useState(false);
   const [pricesUsed, setPricesUsed] = useState(false); // load My prices on first open
@@ -259,23 +267,24 @@ export default function App({ store }) {
     <QuoteContext.Provider value={q}>
       {/* The same bar as every other page (build/site-plugin.js landingHeader).
           Here "Start a quote" is the current page, so it goes back to Jobs. */}
-      <header>
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6">
-          <a href={`${BASE}`} className="flex items-center gap-2 font-display text-xl font-bold text-clean-50" aria-label="QuoteTruck home">
+      <header className="border-b border-sidebar-border bg-sidebar">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <a href={`${BASE}`} className="flex items-center gap-2 font-display text-xl font-bold text-foreground" aria-label="QuoteTruck home">
             <LogoMark size={24} className="shrink-0" /><span>QuoteTruck</span>
           </a>
           <nav aria-label="Main" className="flex items-center gap-1 text-sm">
-            <a href={`${BASE}`} className="inline-flex h-10 items-center rounded-md px-2.5 text-clean-200 transition-colors hover:text-white sm:px-3">Home</a>
-            <a href={`${BASE}pressure-washing-prices/`} className="hidden rounded-md px-3 py-2 text-clean-200 transition-colors hover:text-white sm:inline-block">Price guide</a>
-            <a href={`${BASE}pressure-washing-quote-template/`} className="hidden rounded-md px-3 py-2 text-clean-200 transition-colors hover:text-white sm:inline-block">Quote template</a>
+            <a href={`${BASE}`} className="inline-flex h-control items-center rounded-sm px-2.5 text-muted-foreground transition-colors hover:text-foreground sm:px-3">Home</a>
+            <a href={`${BASE}pressure-washing-prices/`} className="hidden rounded-sm px-3 py-2 text-muted-foreground transition-colors hover:text-foreground sm:inline-block">Price guide</a>
+            <a href={`${BASE}pressure-washing-quote-template/`} className="hidden rounded-sm px-3 py-2 text-muted-foreground transition-colors hover:text-foreground sm:inline-block">Quote template</a>
             <a
               href={`${BASE}quote/`}
               aria-current="page"
-              className="ml-1 inline-flex h-10 items-center whitespace-nowrap rounded-lg border border-go/60 bg-[#172435] px-3.5 font-semibold text-clean-100 transition-colors hover:border-go/85 hover:bg-[#213247] sm:px-4"
+              className="ml-1 inline-flex h-control items-center whitespace-nowrap rounded-sm bg-primary px-3.5 font-semibold text-primary-foreground transition-colors hover:bg-primary/85 sm:px-4"
               onClick={(e) => { e.preventDefault(); go('jobs'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             >
               <span className="sm:hidden">Quote</span><span className="hidden sm:inline">Start a quote</span>
             </a>
+            <ThemeButton />
           </nav>
         </div>
       </header>
@@ -284,12 +293,15 @@ export default function App({ store }) {
 
       <main className="mx-auto max-w-2xl px-4 pt-1 pb-40">
         <StepHeader step={step} canReach={canReach} go={go} />
+        {/* Keyed by step, so each step fades up as it opens (not on the first page load, which main already does). */}
+        <div key={step} className={stepMoved.current ? 'anim-in' : undefined}>
         {step === 'jobs' && <JobsStep openUid={openUid} setOpenUid={setOpenUid} onAdd={addJob} onNewQuote={() => setConfirmNew(true)} onPrices={() => { setPricesUsed(true); setPrices(true); }} />}
         <Suspense fallback={<div className="h-96" />}>
           {step === 'customer' && <CustomerStep businessError={businessError} />}
           {step === 'review' && <ReviewStep onEdit={(id) => { setFromReview(true); go(id); }} />}
           {step === 'send' && <SendStep />}
         </Suspense>
+        </div>
       </main>
 
       <TotalBar next={action} />
@@ -310,5 +322,22 @@ export default function App({ store }) {
 
       <Toaster position="top-center" theme="dark" />
     </QuoteContext.Provider>
+  );
+}
+
+/* The sun/moon switch. The page head's script handles the click (data-theme-toggle)
+   and remembers the choice; this only draws the button. */
+function ThemeButton() {
+  return (
+    <button
+      type="button"
+      data-theme-toggle
+      aria-label="Switch between light and dark"
+      title="Light or dark"
+      className="press inline-flex size-control shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+    >
+      <Moon className="size-4 dark:hidden" aria-hidden="true" />
+      <Sun className="hidden size-4 dark:block" aria-hidden="true" />
+    </button>
   );
 }

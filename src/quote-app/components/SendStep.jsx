@@ -24,11 +24,11 @@ import { useQuote } from '../state.js';
 /** One block of the review: a title, an Edit link back to the step it came from, and its rows. */
 function ReviewCard({ title, onEdit, children }) {
   return (
-    <section className="rounded-xl border border-border bg-card" aria-label={title}>
+    <section className="rounded-sm surface" aria-label={title}>
       <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
         <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
         {onEdit && (
-          <button type="button" onClick={onEdit} className="-mr-2 inline-flex items-center gap-1.5 rounded px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
+          <button type="button" onClick={onEdit} className="press -mr-2 inline-flex items-center gap-1.5 rounded px-2 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">
             <Pencil className="size-3.5" aria-hidden="true" /> Edit
           </button>
         )}
@@ -217,7 +217,7 @@ export function SendStep() {
           const Icon = w.icon;
           const inner = (
             <>
-              <span className={cn('grid size-11 shrink-0 place-items-center rounded-lg', 'bg-tile text-tile-foreground')}><Icon className="size-5" strokeWidth={1.75} /></span>
+              <span className={cn('grid size-11 shrink-0 place-items-center rounded-sm', 'bg-tile text-tile-foreground')}><Icon className="size-5" strokeWidth={1.75} /></span>
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block font-medium">{w.label}</span>
                 <span className="block truncate text-sm text-muted-foreground">{w.hint}</span>
@@ -229,9 +229,9 @@ export function SendStep() {
               </span>
             </>
           );
-          const cls = 'flex w-full items-center gap-3 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:border-go/60 hover:bg-[#172435] disabled:opacity-60';
+          const cls = 'press-soft flex w-full items-center gap-3 rounded-sm surface p-3 text-left hover:bg-accent disabled:opacity-60';
           return (
-            <li key={w.key}>
+            <li key={w.key} className="anim-in" style={{ animationDelay: `${i * 40}ms` }}>
               {w.href
                 ? <a href={w.href} onClick={w.onClick} className={cls}>{inner}</a>
                 : <button type="button" onClick={w.onClick} disabled={busy} className={cls}>{inner}</button>}
@@ -252,8 +252,8 @@ export function SendStep() {
               aria-checked={layout === l.id}
               onClick={() => pickLayout(l.id)}
               className={cn(
-                'flex flex-col items-center gap-1.5 rounded-xl border p-2 text-xs font-medium transition-colors',
-                layout === l.id ? 'border-go bg-[#172435] text-foreground ring-1 ring-go' : 'border-border bg-card text-muted-foreground hover:border-go/40 hover:text-foreground',
+                'press flex flex-col items-center gap-1.5 rounded-sm p-2 text-xs font-medium',
+                layout === l.id ? 'bg-primary/15 text-foreground' : 'surface text-muted-foreground hover:bg-accent hover:text-foreground',
               )}
             >
               <LayoutThumb id={l.id} />
@@ -263,7 +263,8 @@ export function SendStep() {
         </div>
       </div>
 
-      <QuotePreview doc={doc} layout={layout} />
+      {/* Keyed by layout, so a new layout fades in rather than snapping. */}
+      <div key={layout} className="anim-fade"><QuotePreview doc={doc} layout={layout} /></div>
     </div>
   );
 }

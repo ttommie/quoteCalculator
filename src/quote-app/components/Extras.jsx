@@ -11,7 +11,7 @@ import { money } from '@/ui/format.js';
 import { cn } from '@/lib/utils';
 import { newUid } from '@/calculator/store.js';
 import { useQuote } from '../state.js';
-import { NumberBox, Segments } from './bits.jsx';
+import { NumberBox, Segments, Collapse, useLeave } from './bits.jsx';
 
 
 /** Adds a custom line to the quote. */
@@ -35,9 +35,9 @@ function ExtraButton({ icon: Icon, label, hint, onClick, disabled }) {
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="group flex items-center gap-3 rounded-xl border border-border bg-card p-4 text-left transition-[border-color,background-color,transform] duration-150 enabled:hover:border-go/60 enabled:hover:bg-[#172435] enabled:active:scale-[0.98] disabled:opacity-60"
+      className="group flex items-center gap-3 rounded-sm surface p-4 text-left transition-[background-color,transform] duration-150 enabled:hover:bg-accent enabled:active:scale-[0.98] disabled:opacity-60"
     >
-      <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-tile text-tile-foreground">
+      <span className="grid size-11 shrink-0 place-items-center rounded-sm bg-tile text-tile-foreground">
         <Icon className="size-5" strokeWidth={1.75} />
       </span>
       <span className="min-w-0 flex-1 leading-tight">
@@ -55,7 +55,7 @@ function ExtraForm({ title, onSubmit, onCancel, canSubmit, submitLabel, extra, c
     <form
       onSubmit={(e) => { e.preventDefault(); if (canSubmit) onSubmit(); }}
       onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onCancel(); } }}
-      className="rounded-xl border border-go/60 bg-[#172435] p-4 sm:col-span-2 lg:col-span-3"
+      className="rounded-sm bg-primary/15 p-4 sm:col-span-2 lg:col-span-3"
       aria-label={title}
     >
       <p className="mb-3 font-medium">{title}</p>
@@ -113,7 +113,7 @@ export function ExtrasPanel({ onDone }) {
           placeholder="Describe the work"
           value={draft.label}
           onChange={(e) => set({ label: e.target.value })}
-          className="h-11 min-w-0 flex-1 rounded-lg bg-card text-base"
+          className="min-w-0 flex-1 text-base"
         />
         <NumberBox aria-label="Custom item price" prefix="$" placeholder="0" value={draft.amount} onChange={(v) => set({ amount: v })} className="w-28 shrink-0" />
       </div>
@@ -175,24 +175,26 @@ export function ExtrasPanel({ onDone }) {
  * job card: folded it shows the name and price, unfolded you can change them.
  * Removing asks first.
  */
-function ExtraLineCard({ id, icon: Icon, name, sub, amount, open, onToggle, onRemove, children }) {
+function ExtraLineCard({ id, icon: Icon, name, sub, amount, open, onToggle, onRemove, isNew, children }) {
   const { store } = useQuote();
+  const [leaving, leave] = useLeave();
+  const remove = () => leave(onRemove);
   const [confirming, setConfirming] = useState(null); // 'top' | 'bottom' | null
 
   const confirmRow = (
     <div role="group" aria-label={`Remove ${name}?`} className="flex flex-wrap items-center gap-2 p-3 sm:p-4" onKeyDown={(e) => { if (e.key === 'Escape') setConfirming(null); }}>
       <p className="min-w-0 flex-1 text-sm">Remove <span className="font-semibold">{name}</span> from this quote?</p>
       <Button type="button" variant="ghost" size="sm" autoFocus onClick={() => setConfirming(null)}>Keep it</Button>
-      <Button type="button" variant="destructive" size="sm" onClick={onRemove}><Trash2 /> Remove</Button>
+      <Button type="button" variant="destructive" size="sm" onClick={remove}><Trash2 /> Remove</Button>
     </div>
   );
 
   return (
-    <article id={id} aria-label={name} className={cn('rounded-xl border bg-jobcard transition-[border-color] duration-200', open ? 'border-foreground/20' : 'border-border')}>
+    <article id={id} aria-label={name} className={cn('rounded-sm surface', isNew && 'anim-in', leaving && 'anim-out')}>
       {confirming === 'top' ? confirmRow : (
         <div className="flex items-center pr-2 sm:pr-3">
-          <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={`${id}-body`} className="flex min-w-0 flex-1 items-center gap-3 p-3 pr-1 text-left sm:p-4 sm:pr-2">
-            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-tile text-tile-foreground">
+          <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={`${id}-body`} className="press-soft flex min-w-0 flex-1 items-center gap-3 p-3 pr-1 text-left sm:p-4 sm:pr-2">
+            <span className="grid size-10 shrink-0 place-items-center rounded-sm bg-tile text-tile-foreground">
               <Icon className="size-[18px]" strokeWidth={1.75} />
             </span>
             <span className="min-w-0 flex-1">
@@ -208,7 +210,7 @@ function ExtraLineCard({ id, icon: Icon, name, sub, amount, open, onToggle, onRe
         </div>
       )}
 
-      {open && (
+      <Collapse open={open}>
         <div id={`${id}-body`} className="space-y-5 border-t border-border px-3 pt-4 pb-3 sm:px-4">
           {children}
           {confirming === 'bottom' ? <div className="-mx-3 -mb-3 border-t border-border sm:-mx-4">{confirmRow}</div> : (
@@ -218,13 +220,13 @@ function ExtraLineCard({ id, icon: Icon, name, sub, amount, open, onToggle, onRe
             </div>
           )}
         </div>
-      )}
+      </Collapse>
     </article>
   );
 }
 
 /** A custom item in the job list: change its description and price. */
-export function CustomLineCard({ line, open, onToggle }) {
+export function CustomLineCard({ line, open, onToggle, isNew }) {
   const { act } = useQuote();
   const updateQ = (fn) => act((st) => st.updateQuote(fn));
   return (
@@ -235,6 +237,7 @@ export function CustomLineCard({ line, open, onToggle }) {
       sub="Custom item"
       amount={Number(line.amount) || 0}
       open={open}
+      isNew={isNew}
       onToggle={onToggle}
       onRemove={() => updateQ((qq) => { qq.customLines = qq.customLines.filter((x) => x.uid !== line.uid); })}
     >
@@ -246,7 +249,7 @@ export function CustomLineCard({ line, open, onToggle }) {
             placeholder="Describe the work"
             value={line.label}
             onChange={(e) => updateQ(() => { line.label = e.target.value; })}
-            className="h-11 rounded-lg bg-card text-base"
+            className="text-base"
           />
         </div>
         <div className="w-28 shrink-0">

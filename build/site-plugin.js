@@ -179,6 +179,17 @@ function expandTables(html, file) {
 // ---------- Shared chrome ----------
 
 /**
+ * Light or dark. Runs in the head before anything is drawn, so a page never
+ * flashes the wrong mode. Follows the device setting until the owner picks one
+ * with the header switch; then that choice is remembered on this device.
+ * One click handler on the document serves every switch, the app's included.
+ */
+const themeScript = `<script>(function(){var k='qt-theme',m=matchMedia('(prefers-color-scheme: dark)'),e=document.documentElement;function saved(){try{return localStorage.getItem(k)}catch(x){return null}}function apply(d){e.classList.toggle('dark',d);e.classList.toggle('light',!d);var c=document.querySelector('meta[name=theme-color]');if(c)c.content=d?'#1a1d23':'#e7ebf0'}var s=saved();apply(s?s==='dark':m.matches);m.addEventListener('change',function(ev){if(!saved())apply(ev.matches)});document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-theme-toggle]');if(!b)return;var d=!e.classList.contains('dark');apply(d);try{localStorage.setItem(k,d?'dark':'light')}catch(x){}})})()</script>`;
+
+/** The sun/moon switch: a moon in light mode, a sun in dark mode. */
+export const themeButton = `<button type="button" data-theme-toggle aria-label="Switch between light and dark" title="Light or dark" class="press inline-flex size-control shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><svg class="size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="hidden size-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>`;
+
+/**
  * Head tags. `variant`: '' (guide, privacy and 404 pages: src/styles/guide.css),
  * 'landing' (home page: src/styles/app.css) or 'app' (the React app imports its
  * own styles).
@@ -192,8 +203,8 @@ function headTags(html, path, variant = '') {
     <link rel="canonical" href="${canonical}">`}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="theme-color" content="#040910">
-    <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#1a1d23">
+    ${themeScript}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="${site.name}">
     <meta property="og:title" content="${title}">
@@ -203,7 +214,8 @@ function headTags(html, path, variant = '') {
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="${variant === 'guide' || !variant ? '/src/styles/guide.css' : '/src/styles/app.css'}">`;
+    <link rel="stylesheet" href="${variant === 'guide' || !variant ? '/src/styles/guide.css' : '/src/styles/app.css'}">${variant === 'guide' || !variant ? `
+    <script type="module" src="/src/reveal.js"></script>` : ''}`;
 }
 
 /**
@@ -214,18 +226,19 @@ function headTags(html, path, variant = '') {
 function landingHeader(overlay = true, path = '/') {
   const navLink = (href, label) => {
     const current = href === path;
-    return `<a href="${href}"${current ? ' aria-current="page"' : ''} class="hidden rounded-md px-3 py-2 transition-colors hover:text-white sm:inline-block ${current ? 'text-white' : 'text-clean-200'}">${label}</a>`;
+    return `<a href="${href}"${current ? ' aria-current="page"' : ''} class="hidden rounded-sm px-3 py-2 transition-colors hover:text-foreground sm:inline-block ${current ? 'text-foreground' : 'text-muted-foreground'}">${label}</a>`;
   };
   return `
-  <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2" href="#content">Skip to content</a>
-  <header${overlay ? ' class="absolute inset-x-0 top-0 z-20"' : ''}>
-    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6">
-      <a href="/" class="font-display flex items-center gap-2 text-xl font-bold text-clean-50" aria-label="${site.name} home">${logoMark(24, 'shrink-0')}<span>${site.name}</span></a>
+  <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-card focus:px-3 focus:py-2" href="#content">Skip to content</a>
+  <header class="${overlay ? 'absolute inset-x-0 top-0 z-20' : 'border-b border-sidebar-border bg-sidebar'}">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <a href="/" class="font-display flex items-center gap-2 text-xl font-bold text-foreground" aria-label="${site.name} home">${logoMark(24, 'shrink-0')}<span>${site.name}</span></a>
       <nav aria-label="Main" class="flex items-center gap-1 text-sm">
-        <a href="/"${path === '/' ? ' aria-current="page"' : ''} class="inline-flex h-10 items-center rounded-md px-2.5 transition-colors hover:text-white sm:px-3 ${path === '/' ? 'text-white' : 'text-clean-200'}">Home</a>
+        <a href="/"${path === '/' ? ' aria-current="page"' : ''} class="inline-flex h-control items-center rounded-sm px-2.5 transition-colors hover:text-foreground sm:px-3 ${path === '/' ? 'text-foreground' : 'text-muted-foreground'}">Home</a>
         ${navLink('/pressure-washing-prices/', 'Price guide')}
         ${navLink('/pressure-washing-quote-template/', 'Quote template')}
-        <a href="/quote/" class="ml-1 inline-flex h-10 items-center whitespace-nowrap rounded-lg border border-go/60 bg-[#172435] px-3.5 font-semibold text-clean-100 transition-colors hover:border-go/85 hover:bg-[#213247] sm:px-4"><span class="sm:hidden">Quote</span><span class="hidden sm:inline">Start a quote</span></a>
+        <a href="/quote/" class="ml-1 inline-flex h-control items-center whitespace-nowrap rounded-sm bg-primary px-3.5 font-semibold text-primary-foreground transition-colors hover:bg-primary/85 sm:px-4"><span class="sm:hidden">Quote</span><span class="hidden sm:inline">Start a quote</span></a>
+        ${themeButton}
       </nav>
     </div>
   </header>`;
@@ -234,21 +247,20 @@ function landingHeader(overlay = true, path = '/') {
 function landingFooter() {
   const col = (title, items) => `
       <nav aria-label="${esc(title)}">
-        <h2 class="mb-3 text-sm text-clean-300">${esc(title)}</h2>
-        <ul class="space-y-2 text-sm">${items.map((g) => `<li><a class="text-clean-100 transition-colors hover:text-white" href="${esc(g.href)}"${g.ext ? ' rel="noopener"' : ''}>${esc(g.label)}</a></li>`).join('')}</ul>
+        <h2 class="mb-3 text-sm text-muted-foreground">${esc(title)}</h2>
+        <ul class="space-y-2 text-sm">${items.map((g) => `<li><a class="text-foreground transition-colors hover:text-primary" href="${esc(g.href)}"${g.ext ? ' rel="noopener"' : ''}>${esc(g.label)}</a></li>`).join('')}</ul>
       </nav>`;
   const about = [{ href: '/quote/', label: 'Create Quote' }, { href: '/privacy/', label: 'Privacy' }];
   if (site.feedbackUrl) about.push({ href: site.feedbackUrl, label: 'Send feedback', ext: true });
   return `
-  <footer class="bg-slab text-clean-100">
-    <div class="edge" aria-hidden="true"></div>
+  <footer class="border-t border-sidebar-border bg-sidebar text-foreground">
     <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-[1.4fr_1fr_1fr] sm:px-6">
       <div>
-        <a href="/" class="font-display flex items-center gap-2 text-xl font-bold text-clean-50">${logoMark(22, 'shrink-0')}<span>${site.name}</span></a>
-        <p class="mt-3 max-w-xs text-sm text-clean-300">Free price calculator and quote maker for pressure washing businesses. Your prices and customers stay on your device.</p>
+        <a href="/" class="font-display flex items-center gap-2 text-xl font-bold text-foreground">${logoMark(22, 'shrink-0')}<span>${site.name}</span></a>
+        <p class="mt-3 max-w-xs text-sm text-muted-foreground">Free price calculator and quote maker for pressure washing businesses. Your prices and customers stay on your device.</p>
       </div>${col('Pricing guides', site.guides)}${col('Quote Truck', about)}
     </div>
-    <p class="mx-auto max-w-6xl border-t border-white/10 px-4 py-6 text-xs text-clean-300 sm:px-6">© ${new Date(site.contentUpdated).getFullYear()} ${site.name}. Prices are starting points based on published US rates; set your own in the calculator.</p>
+    <p class="mx-auto max-w-6xl border-t border-sidebar-border px-4 py-6 text-xs text-muted-foreground sm:px-6">© ${new Date(site.contentUpdated).getFullYear()} ${site.name}. Prices are starting points based on published US rates; set your own in the calculator.</p>
   </footer>`;
 }
 
@@ -268,7 +280,7 @@ export default function sitePlugin() {
         const path = pagePath(root, file);
         // One look everywhere: the Blueprint theme (src/styles/app.css).
         let out = html
-          .replace('<html lang="en">', '<html lang="en" class="dark theme-blueprint">')
+          .replace('<html lang="en">', '<html lang="en" class="dark">')
           .replace(/<!--@head(?::(\w+))?-->/, (_, variant) => headTags(html, path, variant))
           .replace(/<!--@logo:(\d+)-->/g, (_, size) => logoMark(Number(size), 'shrink-0'))
           .replace('<!--@header:landing-->', landingHeader())

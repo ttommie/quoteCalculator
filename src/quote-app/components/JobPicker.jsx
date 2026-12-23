@@ -3,6 +3,7 @@
  * it, that group's jobs as cards with the price shown large on the right. The
  * last tab, Extras, holds custom items and a discount.
  */
+import { SlideMark } from './bits.jsx';
 import { useState } from 'react';
 import { groupBy, serviceRateLabel } from '@/ui/format.js';
 import { JOB_ICONS } from '../jobs-meta.js';
@@ -22,9 +23,10 @@ export function JobPicker({ onPick, onExtraDone, initialTab }) {
       <div
         role="tablist"
         aria-label="Job type"
-        className="mb-4 grid gap-[3px] rounded-[10px] border border-track-border bg-track p-[3px]"
+        className="relative mb-4 grid gap-[3px] rounded-sm bg-track p-[3px]"
         style={{ gridTemplateColumns: `repeat(${groups.length}, minmax(0, 1fr))` }}
       >
+        <SlideMark />
         {groups.map(([category]) => {
           // Phones show the first word ("Concrete & pavers" -> "Concrete") so all tabs fit on one line.
           const short = category.split(/\s*(?:&|and)\s*/)[0];
@@ -36,7 +38,8 @@ export function JobPicker({ onPick, onExtraDone, initialTab }) {
               aria-selected={category === tab}
               aria-label={category}
               onClick={() => setTab(category)}
-              className={`h-10 truncate rounded-[7px] px-1 text-sm transition-colors ${category === tab ? 'bg-go font-semibold text-go-ink' : 'text-clean-200 hover:bg-white/5'}`}
+              data-state={category === tab ? 'on' : 'off'}
+              className={`press relative z-[1] h-control truncate rounded-[3px] px-1 text-sm ${category === tab ? 'font-semibold text-go-ink' : 'text-muted-foreground hover:bg-accent/60'}`}
             >
               <span className="sm:hidden">{short}</span>
               <span className="hidden sm:inline">{category}</span>
@@ -58,10 +61,10 @@ export function JobPicker({ onPick, onExtraDone, initialTab }) {
               key={s.id}
               type="button"
               onClick={() => onPick(s.id)}
-              className="group flex items-center gap-3 rounded-xl border border-border bg-card p-4 text-left transition-[border-color,background-color,transform] duration-150 hover:border-go/60 hover:bg-[#172435] active:scale-[0.98]"
+              className="group flex items-center gap-3 rounded-sm surface p-4 text-left transition-[background-color,transform] duration-150 hover:bg-accent active:scale-[0.98]"
             >
               {Icon && (
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-tile text-tile-foreground">
+                <span className="grid size-11 shrink-0 place-items-center rounded-sm bg-tile text-tile-foreground">
                   <Icon className="size-5" strokeWidth={1.75} />
                 </span>
               )}

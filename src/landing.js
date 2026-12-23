@@ -1,3 +1,5 @@
+import './reveal.js';
+
 // Old links like /?job=driveway (shared before the quote maker moved to /quote/)
 // still open that job.
 if (new URLSearchParams(location.search).has('job')) {

@@ -97,7 +97,7 @@ export function PricesSheet({ open, onOpenChange }) {
           <SheetDescription>Leave a box empty to use the default in grey. Saved on this device.</SheetDescription>
           <div className="relative mt-2">
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Driveway, roof, minimum" aria-label="Search prices" className="h-11 rounded-lg bg-card pl-9 text-base" />
+            <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Driveway, roof, minimum" aria-label="Search prices" className="pl-9 text-base" />
           </div>
         </SheetHeader>
 

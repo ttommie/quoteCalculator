@@ -22,22 +22,23 @@
   <body class="quote-app">
     <div id="root">
       <!-- Drawn before the app script loads; React replaces it. Keep in step with App.jsx. -->
-      <header>
-        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6">
-          <a href="/" class="font-display flex items-center gap-2 text-xl font-bold text-clean-50"><!--@logo:24--><span>QuoteTruck</span></a>
+      <header class="border-b border-sidebar-border bg-sidebar">
+        <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <a href="/" class="font-display flex items-center gap-2 text-xl font-bold text-foreground"><!--@logo:24--><span>QuoteTruck</span></a>
           <span class="flex items-center gap-1 text-sm">
-            <a href="/" class="inline-flex h-10 items-center rounded-md px-2.5 text-clean-200 sm:px-3">Home</a>
-            <a href="/pressure-washing-prices/" class="hidden rounded-md px-3 py-2 text-clean-200 sm:inline-block">Price guide</a>
-            <a href="/pressure-washing-quote-template/" class="hidden rounded-md px-3 py-2 text-clean-200 sm:inline-block">Quote template</a>
-            <a href="/quote/" class="ml-1 inline-flex h-10 items-center whitespace-nowrap rounded-lg border border-go/60 bg-[#172435] px-3.5 font-semibold text-clean-100 transition-colors hover:border-go/85 hover:bg-[#213247] sm:px-4"><span class="sm:hidden">Quote</span><span class="hidden sm:inline">Start a quote</span></a>
+            <a href="/" class="inline-flex h-control items-center rounded-sm px-2.5 text-muted-foreground sm:px-3">Home</a>
+            <a href="/pressure-washing-prices/" class="hidden rounded-sm px-3 py-2 text-muted-foreground sm:inline-block">Price guide</a>
+            <a href="/pressure-washing-quote-template/" class="hidden rounded-sm px-3 py-2 text-muted-foreground sm:inline-block">Quote template</a>
+            <a href="/quote/" class="ml-1 inline-flex h-control items-center whitespace-nowrap rounded-sm bg-primary px-3.5 font-semibold text-primary-foreground transition-colors hover:bg-primary/85 sm:px-4"><span class="sm:hidden">Quote</span><span class="hidden sm:inline">Start a quote</span></a>
+            <span class="inline-flex size-control shrink-0"></span>
           </span>
         </div>
       </header>
       <div class="mx-auto max-w-6xl px-4 pt-1 pb-5" aria-hidden="true">
         <div class="grid grid-cols-3 gap-2 text-sm">
           <span class="flex flex-col gap-2 pt-1 pb-1 font-semibold"><span class="h-2 rounded-full bg-go"></span><span class="min-h-6">Jobs</span></span>
-          <span class="flex flex-col gap-2 pt-1 pb-1 text-muted-foreground"><span class="h-2 rounded-full bg-grime-800"></span><span class="min-h-6">Customer</span></span>
-          <span class="flex flex-col gap-2 pt-1 pb-1 text-muted-foreground"><span class="h-2 rounded-full bg-grime-800"></span><span class="min-h-6">Send</span></span>
+          <span class="flex flex-col gap-2 pt-1 pb-1 text-muted-foreground"><span class="h-2 rounded-full bg-foreground/10"></span><span class="min-h-6">Customer</span></span>
+          <span class="flex flex-col gap-2 pt-1 pb-1 text-muted-foreground"><span class="h-2 rounded-full bg-foreground/10"></span><span class="min-h-6">Send</span></span>
         </div>
       </div>
       <!-- Hidden: the app may open on saved jobs, not this heading, so its own

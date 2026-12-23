@@ -14,9 +14,9 @@ import { DEFAULT_TERMS, parseIsoDate, addDays, formatDate } from '@/quote/docume
 import { cn } from '@/lib/utils';
 import { processLogo } from '../lib/share.js';
 import { useQuote } from '../state.js';
-import { Field, NumberBox } from './bits.jsx';
+import { Collapse, Field, NumberBox } from './bits.jsx';
 
-const inputClass = 'h-11 rounded-lg bg-card text-base';
+const inputClass = 'text-base';
 
 /**
  * The travel fee, under the job address. A "+ Add travel fee" link opens a
@@ -141,15 +141,15 @@ function BusinessFields({ error, compact }) {
         </Field>
       </div>
 
-      <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="flex items-center gap-1 text-sm font-medium text-go-text">
+      <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="press flex items-center gap-1 text-sm font-medium text-go-text">
         Logo, website and terms <ChevronDown className={cn('size-4 transition-transform', more && 'rotate-180')} />
       </button>
-      {more && (
+      <Collapse open={more}>
         <div className="space-y-4">
           <div>
             <p className="mb-1.5 text-sm font-medium">Logo</p>
             <div className="flex items-center gap-3">
-              <div className="grid h-14 w-28 place-items-center overflow-hidden rounded-lg border border-dashed border-input bg-card">
+              <div className="grid h-14 w-28 place-items-center overflow-hidden rounded-sm bg-input/30">
                 {b.logo ? <img src={b.logo.dataUrl} alt="Your logo" className="max-h-12 max-w-24 object-contain" /> : <span className="text-xs text-muted-foreground">No logo</span>}
               </div>
               <Button asChild variant="outline" size="sm">
@@ -174,10 +174,10 @@ function BusinessFields({ error, compact }) {
             <Input id="b-tag" className={inputClass} placeholder="Licensed and insured" value={b.tagline ?? ''} onChange={set('tagline')} />
           </Field>
           <Field label="Terms on every quote" htmlFor="b-terms">
-            <Textarea id="b-terms" rows={4} className="rounded-lg bg-card text-base" value={b.terms ?? DEFAULT_TERMS} onChange={set('terms')} />
+            <Textarea id="b-terms" rows={4} className="text-base" value={b.terms ?? DEFAULT_TERMS} onChange={set('terms')} />
           </Field>
         </div>
-      )}
+      </Collapse>
     </div>
   );
 }
@@ -202,8 +202,8 @@ export function CustomerStep({ businessError }) {
       <h2 className="font-display text-3xl font-semibold">Who's it for?</h2>
 
       {businessSaved && !businessError ? (
-        <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
-          {b.logo ? <img src={b.logo.dataUrl} alt="" className="h-9 w-14 rounded object-contain" /> : <span className="grid size-9 place-items-center rounded-lg bg-tile text-tile-foreground"><Building2 className="size-[18px]" strokeWidth={1.75} /></span>}
+        <div className="flex items-center gap-3 rounded-sm surface p-3">
+          {b.logo ? <img src={b.logo.dataUrl} alt="" className="h-9 w-14 rounded object-contain" /> : <span className="grid size-9 place-items-center rounded-sm bg-tile text-tile-foreground"><Building2 className="size-[18px]" strokeWidth={1.75} /></span>}
           <div className="min-w-0 flex-1">
             <p className="text-xs text-muted-foreground">From</p>
             <p className="truncate font-medium">{b.businessName || 'Your business'}</p>
@@ -211,14 +211,14 @@ export function CustomerStep({ businessError }) {
           <Button variant="ghost" size="sm" onClick={() => setEditBusiness(true)}><Pencil /> Edit</Button>
         </div>
       ) : (
-        <section className="rounded-xl border border-border bg-card p-4" aria-labelledby="biz-h">
+        <section className="rounded-sm surface p-4" aria-labelledby="biz-h">
           <h3 id="biz-h" className="font-medium">Your business</h3>
           <p className="mb-4 text-sm text-muted-foreground">Asked once, then saved on this device.</p>
           <BusinessFields error={businessError} compact />
         </section>
       )}
 
-      <section className="rounded-xl border border-border bg-card p-4" aria-labelledby="cust-h">
+      <section className="rounded-sm surface p-4" aria-labelledby="cust-h">
         <h3 id="cust-h" className="mb-4 font-medium">Customer</h3>
         <div className="space-y-4">
           <Field label="Name" htmlFor="c-name">
@@ -228,22 +228,22 @@ export function CustomerStep({ businessError }) {
             <Input id="c-contact" className={inputClass} autoComplete="off" value={d.customerContact ?? ''} onChange={setD('customerContact')} />
           </Field>
           <Field label="Job address" htmlFor="c-address">
-            <Textarea id="c-address" rows={2} className="rounded-lg bg-card text-base" autoComplete="off" value={d.customerAddress ?? ''} onChange={setD('customerAddress')} />
+            <Textarea id="c-address" rows={2} className="text-base" autoComplete="off" value={d.customerAddress ?? ''} onChange={setD('customerAddress')} />
           </Field>
           {/* Travel depends on where the job is, so it sits right under the address. */}
           {store.config.fees.map((f) => <TravelFee key={f.id} fee={f} />)}
         </div>
       </section>
 
-      <section className="rounded-xl border border-border bg-card">
-        <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="flex w-full items-center gap-3 p-4 text-left">
+      <section className="rounded-sm surface">
+        <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="press-soft flex w-full items-center gap-3 p-4 text-left">
           <span className="min-w-0 flex-1">
             <span className="block font-medium">More options</span>
             <span className="block truncate text-sm text-muted-foreground">Quote {d.number} · {validUntil.charAt(0).toLowerCase() + validUntil.slice(1)} · notes</span>
           </span>
           <ChevronDown className={cn('size-4 text-muted-foreground transition-transform', more && 'rotate-180')} />
         </button>
-        {more && (
+        <Collapse open={more}>
           <div className="space-y-4 border-t border-border p-4">
             <div className="grid grid-cols-2 gap-3">
               <Field label="Quote number" htmlFor="q-number">
@@ -257,10 +257,10 @@ export function CustomerStep({ businessError }) {
               <NumberBox id="q-valid" inputMode="numeric" value={d.validDays} onChange={(v) => act((st) => st.updateQuote((q) => { q.details.validDays = v; }))} suffix="days" className="w-36" />
             </Field>
             <Field label="Notes for this customer" htmlFor="q-notes">
-              <Textarea id="q-notes" rows={3} className="rounded-lg bg-card text-base" placeholder="Gate code, best time to come, what's not included" value={d.notes ?? ''} onChange={setD('notes')} />
+              <Textarea id="q-notes" rows={3} className="text-base" placeholder="Gate code, best time to come, what's not included" value={d.notes ?? ''} onChange={setD('notes')} />
             </Field>
           </div>
-        )}
+        </Collapse>
       </section>
 
       <Dialog open={editBusiness} onOpenChange={setEditBusiness}>
